@@ -1,0 +1,274 @@
+{
+  "hds": {
+    "location": "日本 东京",
+    "founder": "林和男（团队传承）",
+    "founded": "1970",
+    "revenue": { "latest": "约 850 亿日元", "period": "FY2025" },
+    "theory": "基于柔轮-刚轮-波发生器的谐波传动理论，强调高精度与轻量化。",
+    "marketPotential": {
+      "summary": "人形与协作机器人放量将提升高端谐波需求，长期空间仍大。",
+      "score": "8.8/10",
+      "drivers": ["人形机器人渗透", "高精度关节需求"],
+      "risks": ["国产替代竞争", "下游量产节奏不确定"]
+    },
+    "positioning": "全球谐波减速器龙头",
+    "products": ["谐波减速器", "精密传动组件"],
+    "scenarios": ["工业机器人", "协作机器人", "人形关节"],
+    "note": "海外高端客户覆盖深，技术壁垒高。"
+  },
+  "leaderdrive": {
+    "location": "中国 上海",
+    "founder": "左昱昱",
+    "founded": "2011",
+    "revenue": { "latest": "约 11.2 亿元人民币", "period": "FY2025E" },
+    "theory": "谐波传动+关节模组一体化路线，重点优化寿命、精度与批量一致性。",
+    "marketPotential": {
+      "summary": "国产谐波核心标的，受益协作与人形机器人双轮驱动。",
+      "score": "8.7/10",
+      "drivers": ["国产替代", "人形机器人增量"],
+      "risks": ["高端客户认证周期", "毛利率波动"]
+    },
+    "positioning": "国产谐波减速器核心厂商",
+    "products": ["谐波减速器", "机电一体化关节模组"],
+    "scenarios": ["协作机器人", "人形机器人", "自动化设备"],
+    "note": "国产替代主线标的，关注产能爬坡与良率。"
+  },
+  "shuanghuan": {
+    "location": "中国 浙江 台州",
+    "founder": "吴长鸿",
+    "founded": "1980",
+    "revenue": { "latest": "约 95 亿元人民币", "period": "FY2025E" },
+    "theory": "精密齿轮制造+RV减速器路线，强调规模制造与可靠性。",
+    "marketPotential": {
+      "summary": "工业机器人与汽车精密传动双赛道，盈利韧性较强。",
+      "score": "8.2/10",
+      "drivers": ["工业自动化扩产", "RV国产化提升"],
+      "risks": ["周期波动", "下游价格竞争"]
+    },
+    "positioning": "RV减速器与精密齿轮平台",
+    "products": ["RV减速器", "精密齿轮"],
+    "scenarios": ["工业机器人", "汽车传动"],
+    "note": "具备规模制造优势，受益本体渗透率提升。"
+  },
+  "inovance": {
+    "location": "中国 深圳",
+    "founder": "朱兴明",
+    "founded": "2003",
+    "revenue": { "latest": "约 360 亿元人民币", "period": "FY2025E" },
+    "theory": "工控平台化理论：以伺服、变频、控制器协同形成系统优势。",
+    "marketPotential": {
+      "summary": "机器人上游核心平台公司，长期受益制造升级。",
+      "score": "9.0/10",
+      "drivers": ["制造业数字化", "国产工控替代"],
+      "risks": ["宏观Capex波动", "海外竞争加剧"]
+    },
+    "positioning": "工控与伺服平台龙头",
+    "products": ["伺服系统", "变频器", "PLC/控制产品"],
+    "scenarios": ["工业自动化", "机器人控制驱动"],
+    "note": "平台化能力强，是机器人上游核心卡位。"
+  },
+  "estun": {
+    "location": "中国 南京",
+    "founder": "吴波",
+    "founded": "1993",
+    "revenue": { "latest": "约 58 亿元人民币", "period": "FY2025E" },
+    "theory": "从伺服到本体再到集成的垂直整合路线，提升交付与成本控制。",
+    "marketPotential": {
+      "summary": "本体国产化深化阶段的受益者，弹性来自下游扩产。",
+      "score": "8.0/10",
+      "drivers": ["国产替代", "汽车/锂电扩线"],
+      "risks": ["订单周期性强", "海外品牌竞争"]
+    },
+    "positioning": "伺服+本体一体化厂商",
+    "products": ["工业机器人本体", "伺服驱动系统"],
+    "scenarios": ["汽车", "锂电", "金属加工"],
+    "note": "从零部件向本体与系统集成延伸。"
+  },
+  "jaka": {
+    "location": "中国 上海",
+    "founder": "李明洋",
+    "founded": "2014",
+    "revenue": { "latest": "约 8 亿元人民币", "period": "FY2025E" },
+    "theory": "协作机器人轻量化与易部署理论，降低自动化改造门槛。",
+    "marketPotential": {
+      "summary": "中小制造客户导入加速，协作赛道成长性高。",
+      "score": "8.3/10",
+      "drivers": ["中小企业自动化", "海外渠道扩张"],
+      "risks": ["价格竞争", "交付规模管理"]
+    },
+    "positioning": "协作机器人头部未上市厂商",
+    "products": ["协作机器人", "应用软件平台"],
+    "scenarios": ["3C装配", "医疗", "轻工"],
+    "note": "未上市，生态合作伙伴丰富。"
+  },
+  "aubo": {
+    "location": "中国 北京",
+    "founder": "魏洪兴",
+    "founded": "2015",
+    "revenue": { "latest": "约 6.5 亿元人民币", "period": "FY2025E" },
+    "theory": "协作机器人场景定制化路线，强化末端应用适配。",
+    "marketPotential": {
+      "summary": "轻工与教育场景扩展快，但需持续提升规模化能力。",
+      "score": "7.8/10",
+      "drivers": ["柔性制造需求", "教育科研采购"],
+      "risks": ["行业同质化", "渠道投入压力"]
+    },
+    "positioning": "协作机器人重要参与者",
+    "products": ["协作机器人本体", "末端应用方案"],
+    "scenarios": ["电子制造", "教育科研", "商业服务"],
+    "note": "未上市，产品在轻量化场景渗透较快。"
+  },
+  "siasun": {
+    "location": "中国 沈阳",
+    "founder": "曲道奎（核心创业团队）",
+    "founded": "2000",
+    "revenue": { "latest": "约 52 亿元人民币", "period": "FY2025E" },
+    "theory": "本体+集成+软件平台协同，提高行业整体解决方案能力。",
+    "marketPotential": {
+      "summary": "覆盖面广，受益国产系统集成替代与多行业应用。",
+      "score": "8.1/10",
+      "drivers": ["产线自动化升级", "国产整线方案需求"],
+      "risks": ["项目制回款周期", "利润率承压"]
+    },
+    "positioning": "工业机器人与集成平台",
+    "products": ["工业机器人", "移动机器人", "产线集成"],
+    "scenarios": ["汽车", "半导体", "物流"],
+    "note": "综合型平台，覆盖本体与系统集成。"
+  },
+  "geekplus": {
+    "location": "中国 北京",
+    "founder": "郑勇",
+    "founded": "2015",
+    "revenue": { "latest": "约 20 亿元人民币", "period": "FY2025E" },
+    "theory": "AMR群体调度与仓储算法优化，提升仓内吞吐效率。",
+    "marketPotential": {
+      "summary": "全球仓储自动化渗透率提升，成长空间较大。",
+      "score": "8.6/10",
+      "drivers": ["电商仓升级", "海外仓扩建"],
+      "risks": ["海外政策不确定", "项目交付复杂度"]
+    },
+    "positioning": "仓储AMR头部未上市公司",
+    "products": ["AMR机器人", "调度系统"],
+    "scenarios": ["电商仓", "第三方物流仓"],
+    "note": "未上市，海外仓储客户覆盖广。"
+  },
+  "hairobotics": {
+    "location": "中国 深圳",
+    "founder": "陈宇奇",
+    "founded": "2016",
+    "revenue": { "latest": "约 12 亿元人民币", "period": "FY2025E" },
+    "theory": "箱式仓储高密度存取理论，强调空间利用率与拣选效率。",
+    "marketPotential": {
+      "summary": "高密度仓储需求增长，细分赛道潜力较高。",
+      "score": "8.2/10",
+      "drivers": ["仓储空间成本上升", "自动化改造需求"],
+      "risks": ["客户预算周期", "方案复制难度"]
+    },
+    "positioning": "箱式仓储机器人代表厂商",
+    "products": ["箱式仓储机器人", "仓储软件平台"],
+    "scenarios": ["电商与制造仓储"],
+    "note": "未上市，空间利用率方案竞争力强。"
+  },
+  "ecovacs": {
+    "location": "中国 苏州",
+    "founder": "钱东奇",
+    "founded": "1998",
+    "revenue": { "latest": "约 175 亿元人民币", "period": "FY2025E" },
+    "theory": "家庭机器人场景闭环：硬件+算法+生态联动。",
+    "marketPotential": {
+      "summary": "消费机器人仍处升级周期，海外市场是关键增量。",
+      "score": "8.0/10",
+      "drivers": ["新品周期", "海外渗透提升"],
+      "risks": ["消费需求波动", "渠道竞争激烈"]
+    },
+    "positioning": "家用服务机器人龙头",
+    "products": ["扫地机器人", "割草机器人"],
+    "scenarios": ["家庭服务"],
+    "note": "消费级品牌力突出，海外业务重要。"
+  },
+  "roborock": {
+    "location": "中国 北京",
+    "founder": "昌敬",
+    "founded": "2014",
+    "revenue": { "latest": "约 130 亿元人民币", "period": "FY2025E" },
+    "theory": "算法驱动清洁效率提升，强调产品高端化与出海。",
+    "marketPotential": {
+      "summary": "高端消费机器人品牌，全球份额具备提升空间。",
+      "score": "8.4/10",
+      "drivers": ["高端产品渗透", "海外品牌力增强"],
+      "risks": ["新品不及预期", "汇率波动"]
+    },
+    "positioning": "高端家用机器人品牌",
+    "products": ["扫地机器人", "智能清洁设备"],
+    "scenarios": ["家庭服务", "海外渠道"],
+    "note": "产品迭代快，关注新品周期。"
+  },
+  "unitree": {
+    "location": "中国 杭州",
+    "founder": "王兴兴",
+    "founded": "2016",
+    "revenue": { "latest": "约 10 亿元人民币", "period": "FY2025E" },
+    "theory": "高动态运动控制与低成本执行器集成路线。",
+    "marketPotential": {
+      "summary": "人形与四足产业早期高成长标的，弹性大但不确定性高。",
+      "score": "8.9/10",
+      "drivers": ["人形量产预期", "行业资本投入"],
+      "risks": ["商业化节奏慢", "供应链成熟度不足"]
+    },
+    "positioning": "四足/人形机器人头部未上市厂商",
+    "products": ["四足机器人", "人形机器人原型"],
+    "scenarios": ["科研教育", "安防巡检", "人形试点"],
+    "note": "未上市，人形商业化进度是核心观察点。"
+  },
+  "agibot": {
+    "location": "中国 上海",
+    "founder": "彭志辉（核心创始团队）",
+    "founded": "2023",
+    "revenue": { "latest": "早期商业化阶段", "period": "FY2025E" },
+    "theory": "通用人形平台路线，强调软硬件协同迭代与场景落地。",
+    "marketPotential": {
+      "summary": "人形赛道早期玩家，关注量产节点和B端应用突破。",
+      "score": "8.7/10",
+      "drivers": ["资本与政策支持", "场景试点扩张"],
+      "risks": ["商业模式验证期", "成本下降速度不确定"]
+    },
+    "positioning": "人形机器人新锐未上市厂商",
+    "products": ["人形机器人", "执行器与控制系统"],
+    "scenarios": ["工业辅助", "通用服务"],
+    "note": "未上市，关注量产节奏与供应链协同。"
+  },
+  "byd": {
+    "location": "中国 深圳",
+    "founder": "王传福",
+    "founded": "1995",
+    "revenue": { "latest": "约 8039.6 亿元人民币", "period": "FY2025" },
+    "theory": "垂直整合制造体系，通过自动化提升效率与一致性。",
+    "marketPotential": {
+      "summary": "应用侧需求稳定，是机器人产业链的重要订单来源。",
+      "score": "8.1/10",
+      "drivers": ["新能源汽车扩产", "智能制造升级"],
+      "risks": ["行业价格竞争", "资本开支节奏变化"]
+    },
+    "positioning": "机器人应用侧核心需求方",
+    "products": ["汽车制造自动化产线"],
+    "scenarios": ["焊装", "总装", "物流搬运"],
+    "note": "应用端Capex变化影响机器人订单。"
+  },
+  "jdlog": {
+    "location": "中国 北京",
+    "founder": "刘强东（京东体系）",
+    "founded": "2007",
+    "revenue": { "latest": "约 1800 亿元人民币", "period": "FY2025E" },
+    "theory": "仓配一体化+算法调度，驱动物流自动化设备投入。",
+    "marketPotential": {
+      "summary": "仓配自动化持续推进，移动机器人渗透空间可观。",
+      "score": "8.0/10",
+      "drivers": ["电商履约效率要求", "仓储自动化升级"],
+      "risks": ["宏观消费波动", "投资回报周期拉长"]
+    },
+    "positioning": "物流自动化应用龙头",
+    "products": ["仓储自动化系统", "物流机器人应用"],
+    "scenarios": ["电商仓配", "供应链仓储"],
+    "note": "需求侧牵引移动机器人渗透。"
+  }
+}

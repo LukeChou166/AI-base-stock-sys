@@ -1,0 +1,146 @@
+{
+  "q_ibm": {
+    "score": 89,
+    "timing": "领先",
+    "valuationSensitivity": "中",
+    "orderElasticity": "高",
+    "policySensitivity": "中",
+    "catalysts": ["量子芯片路线迭代", "企业云客户扩展"],
+    "risks": ["研发周期长", "短期商业化不确定"]
+  },
+  "q_rigetti": {
+    "score": 68,
+    "timing": "同步",
+    "valuationSensitivity": "高",
+    "orderElasticity": "中",
+    "policySensitivity": "低",
+    "catalysts": ["原型机性能提升", "合作订单披露"],
+    "risks": ["现金流压力", "市场竞争激烈"]
+  },
+  "q_origin": {
+    "score": 84,
+    "timing": "领先",
+    "valuationSensitivity": "高",
+    "orderElasticity": "高",
+    "policySensitivity": "高",
+    "catalysts": ["国产替代推进", "国家项目中标"],
+    "risks": ["上游器件约束", "项目节奏波动"]
+  },
+  "q_zurich": {
+    "score": 80,
+    "timing": "同步",
+    "valuationSensitivity": "中",
+    "orderElasticity": "高",
+    "policySensitivity": "中",
+    "catalysts": ["量子实验室扩容", "测控标准升级"],
+    "risks": ["客户集中度", "交付周期延长"]
+  },
+  "q_quantware": {
+    "score": 61,
+    "timing": "滞后",
+    "valuationSensitivity": "高",
+    "orderElasticity": "中",
+    "policySensitivity": "低",
+    "catalysts": ["新平台合作", "器件性能验证"],
+    "risks": ["规模偏小", "订单可见度弱"]
+  },
+  "q_qt": {
+    "score": 78,
+    "timing": "同步",
+    "valuationSensitivity": "高",
+    "orderElasticity": "中",
+    "policySensitivity": "高",
+    "catalysts": ["量子通信项目推进", "安全需求扩容"],
+    "risks": ["回款周期", "订单阶段性波动"]
+  },
+  "q_classiq": {
+    "score": 69,
+    "timing": "领先",
+    "valuationSensitivity": "中",
+    "orderElasticity": "中",
+    "policySensitivity": "低",
+    "catalysts": ["开发者生态扩张", "行业PoC增加"],
+    "risks": ["商业化速度慢", "客户转化长"]
+  },
+  "q_zapata": {
+    "score": 66,
+    "timing": "滞后",
+    "valuationSensitivity": "中",
+    "orderElasticity": "低",
+    "policySensitivity": "低",
+    "catalysts": ["企业合作签约", "算法性能突破"],
+    "risks": ["规模复制难", "下游预算缩减"]
+  },
+  "q_baidu": {
+    "score": 82,
+    "timing": "同步",
+    "valuationSensitivity": "中",
+    "orderElasticity": "中",
+    "policySensitivity": "中",
+    "catalysts": ["云平台流量提升", "行业联合方案发布"],
+    "risks": ["技术路线迭代快", "需求验证周期长"]
+  },
+  "q_qkd": {
+    "score": 62,
+    "timing": "滞后",
+    "valuationSensitivity": "中",
+    "orderElasticity": "中",
+    "policySensitivity": "高",
+    "catalysts": ["地方示范网扩容", "安全招标落地"],
+    "risks": ["政策节奏", "区域推进不均"]
+  },
+  "q_idq": {
+    "score": 79,
+    "timing": "同步",
+    "valuationSensitivity": "中",
+    "orderElasticity": "中",
+    "policySensitivity": "中",
+    "catalysts": ["国际安全需求提升", "新产品发布"],
+    "risks": ["国际竞争", "宏观预算变化"]
+  },
+  "q_arqit": {
+    "score": 64,
+    "timing": "滞后",
+    "valuationSensitivity": "高",
+    "orderElasticity": "低",
+    "policySensitivity": "中",
+    "catalysts": ["PQC标准推进", "新客户拓展"],
+    "risks": ["兑现慢", "竞争压力"]
+  },
+  "q_pqshield": {
+    "score": 77,
+    "timing": "领先",
+    "valuationSensitivity": "中",
+    "orderElasticity": "中",
+    "policySensitivity": "中",
+    "catalysts": ["芯片厂商导入", "安全认证通过"],
+    "risks": ["认证周期", "产品迭代压力"]
+  },
+  "q_jpm": {
+    "score": 73,
+    "timing": "同步",
+    "valuationSensitivity": "低",
+    "orderElasticity": "低",
+    "policySensitivity": "低",
+    "catalysts": ["金融优化案例发布", "与硬件厂协同深化"],
+    "risks": ["ROI验证慢", "替代技术路径"]
+  },
+  "q_bmw": {
+    "score": 71,
+    "timing": "滞后",
+    "valuationSensitivity": "低",
+    "orderElasticity": "低",
+    "policySensitivity": "低",
+    "catalysts": ["制造仿真效率提升", "量产验证结果披露"],
+    "risks": ["导入周期长", "边际收益不明确"]
+  },
+  "q_sinopec": {
+    "score": 70,
+    "timing": "滞后",
+    "valuationSensitivity": "低",
+    "orderElasticity": "低",
+    "policySensitivity": "中",
+    "catalysts": ["工业优化试点扩围", "政策配套增强"],
+    "risks": ["应用落地慢", "系统改造复杂"]
+  }
+}

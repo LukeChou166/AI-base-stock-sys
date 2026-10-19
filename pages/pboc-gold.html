@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>中国央行黄金持仓</title>
+    <link rel="stylesheet" href="../assets/css/styles.css" />
+    <script src="https://cdn.jsdelivr.net/npm/chart.js" defer></script>
+    <script src="../assets/js/pboc-gold.js" defer></script>
+  </head>
+  <body>
+    <header class="topbar">
+      <h1>中国央行黄金持仓（近3年月度）</h1>
+        <p>当前图表使用本地示例序列演示交互，非人民银行/外管局官方公布的储备明细</p>
+      <p><a class="topbar-link" href="./home.html">返回主页</a></p>
+    </header>
+
+    <main class="layout single-col">
+      <section class="panel">
+        <div class="source-status" id="pbocGoldStatus">数据源：加载中...</div>
+        <div class="chart-wrap">
+          <canvas id="pbocGoldChart"></canvas>
+        </div>
+        <div class="pboc-table-wrap">
+          <table class="pboc-table">
+            <thead>
+              <tr>
+                <th>月份</th>
+                <th>持仓(吨)</th>
+                <th>环比变化(吨)</th>
+                <th>估算金价(元/克)</th>
+                <th>折算人民币(亿元)</th>
+              </tr>
+            </thead>
+            <tbody id="pbocGoldTableBody"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>

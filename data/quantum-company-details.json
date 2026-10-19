@@ -1,0 +1,242 @@
+{
+  "q_ibm": {
+    "founder": "Thomas J. Watson 创立传统，量子由 IBM Research 主导",
+    "founded": "1911（量子项目长期持续）",
+    "region": "美国",
+    "route": "超导量子比特 + 量子云",
+    "theory": "以门模型量子计算为核心，强调纠错路线",
+    "note": "在量子硬件与软件生态均有深度布局",
+    "revenue": { "latest": "企业级综合收入体量大", "period": "FY2025" },
+    "marketPotential": {
+      "score": 90,
+      "summary": "平台能力强，具备长期生态主导优势。",
+      "drivers": ["硬件持续迭代", "企业客户粘性", "云平台优势"],
+      "risks": ["商业化周期长", "研发投入高"]
+    }
+  },
+  "q_rigetti": {
+    "founder": "Chad Rigetti",
+    "founded": "2013",
+    "region": "美国",
+    "route": "超导量子计算",
+    "theory": "自研芯片与量子云服务结合",
+    "note": "聚焦中短期硬件迭代和商业合作",
+    "revenue": { "latest": "早期商业化收入", "period": "FY2025" },
+    "marketPotential": {
+      "score": 67,
+      "summary": "具备创新能力，但财务与竞争压力较大。",
+      "drivers": ["硬件迭代", "产业合作"],
+      "risks": ["资金压力", "技术兑现不确定性"]
+    }
+  },
+  "q_origin": {
+    "founder": "本源量子核心团队",
+    "founded": "2017",
+    "region": "中国",
+    "route": "超导量子芯片 + 国产软硬件栈",
+    "theory": "芯片、测控与系统协同推进",
+    "note": "国产生态代表企业之一",
+    "revenue": { "latest": "项目制收入为主", "period": "FY2025" },
+    "marketPotential": {
+      "score": 82,
+      "summary": "政策与国产替代双重驱动，成长弹性较高。",
+      "drivers": ["政策支持", "国产替代需求"],
+      "risks": ["产业节奏不均", "高端器件依赖"]
+    }
+  },
+  "q_zurich": {
+    "founder": "Zurich Instruments 团队",
+    "founded": "2008",
+    "region": "瑞士",
+    "route": "量子测控仪器",
+    "theory": "高精度电子学与低温测控系统",
+    "note": "量子实验室关键配套供应商",
+    "revenue": { "latest": "稳健增长", "period": "FY2025" },
+    "marketPotential": {
+      "score": 84,
+      "summary": "测控刚需明确，受益于全球量子实验扩张。",
+      "drivers": ["科研投入提升", "下游装机增长"],
+      "risks": ["项目周期长", "客户集中度较高"]
+    }
+  },
+  "q_quantware": {
+    "founder": "QuantWare 团队",
+    "founded": "2020",
+    "region": "荷兰",
+    "route": "量子硬件配套",
+    "theory": "模块化量子器件方案",
+    "note": "处于早期扩张阶段",
+    "revenue": { "latest": "早期商业化", "period": "FY2025" },
+    "marketPotential": {
+      "score": 62,
+      "summary": "技术新颖但规模仍小，需观察订单兑现。",
+      "drivers": ["新客户拓展", "平台合作"],
+      "risks": ["商业规模小", "竞争加剧"]
+    }
+  },
+  "q_qt": {
+    "founder": "国盾量子团队",
+    "founded": "2009",
+    "region": "中国",
+    "route": "量子通信 + 测控系统",
+    "theory": "量子密钥分发与安全通信设备",
+    "note": "国内量子通信代表企业",
+    "revenue": { "latest": "公开披露口径为准", "period": "FY2025" },
+    "marketPotential": {
+      "score": 79,
+      "summary": "应用场景逐步扩展，中长期成长性较好。",
+      "drivers": ["政策场景", "行业试点扩容"],
+      "risks": ["商业化节奏偏慢", "订单波动"]
+    }
+  },
+  "q_classiq": {
+    "founder": "Classiq 团队",
+    "founded": "2020",
+    "region": "以色列",
+    "route": "量子软件平台",
+    "theory": "自动化量子电路设计",
+    "note": "偏工具链与开发平台",
+    "revenue": { "latest": "企业试点收入", "period": "FY2025" },
+    "marketPotential": {
+      "score": 70,
+      "summary": "软件层具备杠杆，但依赖硬件成熟度。",
+      "drivers": ["开发者生态", "行业试点"],
+      "risks": ["硬件落地慢", "商业模型验证期长"]
+    }
+  },
+  "q_zapata": {
+    "founder": "Zapata AI 团队",
+    "founded": "2017",
+    "region": "美国",
+    "route": "量子算法与企业应用",
+    "theory": "混合量子-经典算法",
+    "note": "强调行业应用可行性验证",
+    "revenue": { "latest": "项目合作为主", "period": "FY2025" },
+    "marketPotential": {
+      "score": 66,
+      "summary": "应用逻辑清晰，但规模化仍需时间。",
+      "drivers": ["企业合作", "算法优化"],
+      "risks": ["下游预算周期", "可复制性不足"]
+    }
+  },
+  "q_baidu": {
+    "founder": "百度量子团队",
+    "founded": "2018",
+    "region": "中国",
+    "route": "量子软件平台 + 云服务",
+    "theory": "量子计算与AI协同",
+    "note": "生态资源丰富，应用尝试广",
+    "revenue": { "latest": "平台业务协同", "period": "FY2025" },
+    "marketPotential": {
+      "score": 81,
+      "summary": "具备平台与客户基础，具备中长期想象空间。",
+      "drivers": ["云生态", "行业合作"],
+      "risks": ["技术代际变化快", "商业模式仍在演化"]
+    }
+  },
+  "q_qkd": {
+    "founder": "国科量子通信团队",
+    "founded": "2016",
+    "region": "中国",
+    "route": "量子通信网络",
+    "theory": "QKD工程化部署",
+    "note": "偏项目制交付",
+    "revenue": { "latest": "项目收入", "period": "FY2025" },
+    "marketPotential": {
+      "score": 63,
+      "summary": "需求存在但放量节奏取决于政策与预算。",
+      "drivers": ["政企安全需求", "试点扩展"],
+      "risks": ["回款周期", "区域推进差异"]
+    }
+  },
+  "q_idq": {
+    "founder": "ID Quantique 团队",
+    "founded": "2001",
+    "region": "瑞士",
+    "route": "QKD + QRNG",
+    "theory": "量子安全硬件及通信系统",
+    "note": "量子安全国际代表企业",
+    "revenue": { "latest": "稳健", "period": "FY2025" },
+    "marketPotential": {
+      "score": 80,
+      "summary": "技术积累深厚，受益全球安全需求升级。",
+      "drivers": ["安全合规", "国际客户基础"],
+      "risks": ["宏观预算波动", "行业标准变化"]
+    }
+  },
+  "q_arqit": {
+    "founder": "David Williams 等",
+    "founded": "2017",
+    "region": "英国",
+    "route": "后量子密码平台",
+    "theory": "云原生加密与密钥管理",
+    "note": "聚焦软件化安全服务",
+    "revenue": { "latest": "早期增长", "period": "FY2025" },
+    "marketPotential": {
+      "score": 65,
+      "summary": "赛道前景好，但商业兑现仍需跟踪。",
+      "drivers": ["PQC标准推进", "企业安全预算"],
+      "risks": ["竞争激烈", "客户转化周期长"]
+    }
+  },
+  "q_pqshield": {
+    "founder": "PQShield 团队",
+    "founded": "2018",
+    "region": "英国",
+    "route": "后量子密码IP与芯片安全",
+    "theory": "软硬一体化 PQC 解决方案",
+    "note": "与半导体和设备厂商协同紧密",
+    "revenue": { "latest": "持续增长", "period": "FY2025" },
+    "marketPotential": {
+      "score": 77,
+      "summary": "标准落地后具备较强扩张潜力。",
+      "drivers": ["标准落地", "芯片安全升级"],
+      "risks": ["客户认证周期", "技术迭代快"]
+    }
+  },
+  "q_jpm": {
+    "founder": "JPMorgan 科研与量化团队",
+    "founded": "1799（量子项目为新业务）",
+    "region": "美国",
+    "route": "金融优化与风险建模",
+    "theory": "量子-经典混合优化",
+    "note": "应用侧标杆客户",
+    "revenue": { "latest": "主营体量大", "period": "FY2025" },
+    "marketPotential": {
+      "score": 74,
+      "summary": "应用示范意义强，对产业生态有牵引作用。",
+      "drivers": ["算力需求上升", "复杂优化场景"],
+      "risks": ["ROI验证周期", "可替代方案多"]
+    }
+  },
+  "q_bmw": {
+    "founder": "BMW 创新团队",
+    "founded": "1916（量子为创新方向）",
+    "region": "德国",
+    "route": "材料仿真与制造优化",
+    "theory": "量子计算辅助工业研发",
+    "note": "工业应用先行者",
+    "revenue": { "latest": "主营体量大", "period": "FY2025" },
+    "marketPotential": {
+      "score": 71,
+      "summary": "应用需求稳定，但量产级效果仍需时间验证。",
+      "drivers": ["研发效率需求", "材料模拟复杂度高"],
+      "risks": ["算力门槛", "落地周期长"]
+    }
+  },
+  "q_sinopec": {
+    "founder": "中国石化科研团队",
+    "founded": "1983（量子为专项布局）",
+    "region": "中国",
+    "route": "化工模拟与流程优化",
+    "theory": "量子算法在工业体系探索",
+    "note": "应用侧试点推进",
+    "revenue": { "latest": "主营体量大", "period": "FY2025" },
+    "marketPotential": {
+      "score": 69,
+      "summary": "工业场景大但验证周期长，适合长期跟踪。",
+      "drivers": ["工业数字化", "政策支持"],
+      "risks": ["应用转化慢", "技术适配复杂"]
+    }
+  }
+}

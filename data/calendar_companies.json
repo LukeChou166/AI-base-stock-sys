@@ -1,0 +1,53 @@
+[
+  {
+    "id": "nvidia",
+    "name": "英伟达",
+    "ticker": "NVDA",
+    "market": "US",
+    "cik": "1045810",
+    "aliases": ["NVIDIA", "英伟达"],
+    "priority": "high"
+  },
+  {
+    "id": "msft",
+    "name": "微软",
+    "ticker": "MSFT",
+    "market": "US",
+    "cik": "789019",
+    "aliases": ["Microsoft", "微软"],
+    "priority": "high"
+  },
+  {
+    "id": "amzn",
+    "name": "亚马逊",
+    "ticker": "AMZN",
+    "market": "US",
+    "cik": "1018724",
+    "aliases": ["Amazon", "亚马逊"],
+    "priority": "high"
+  },
+  {
+    "id": "fii",
+    "name": "工业富联",
+    "ticker": "601138.SH",
+    "market": "CN",
+    "aliases": ["工业富联", "Foxconn Industrial Internet"],
+    "priority": "high"
+  },
+  {
+    "id": "jcet",
+    "name": "长电科技",
+    "ticker": "600584.SH",
+    "market": "CN",
+    "aliases": ["长电科技", "JCET"],
+    "priority": "medium"
+  },
+  {
+    "id": "smic",
+    "name": "中芯国际",
+    "ticker": "688981.SH",
+    "market": "CN",
+    "aliases": ["中芯国际", "SMIC"],
+    "priority": "high"
+  }
+]

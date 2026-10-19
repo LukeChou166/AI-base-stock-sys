@@ -1,0 +1,18 @@
+[
+  { "id": "hds", "label": "Harmonic Drive", "segment": "减速器", "leader": true, "listed": true, "market": "JP", "ticker": "6324.T", "tags": ["谐波减速器", "全球龙头"] },
+  { "id": "leaderdrive", "label": "绿的谐波", "segment": "减速器", "leader": true, "listed": true, "market": "CN", "ticker": "688017.SH", "tags": ["谐波减速器", "国产替代"] },
+  { "id": "shuanghuan", "label": "双环传动", "segment": "减速器", "leader": true, "listed": true, "market": "CN", "ticker": "002472.SZ", "tags": ["RV减速器", "精密齿轮"] },
+  { "id": "inovance", "label": "汇川技术", "segment": "伺服控制", "leader": true, "listed": true, "market": "CN", "ticker": "300124.SZ", "tags": ["伺服系统", "工控平台"] },
+  { "id": "estun", "label": "埃斯顿", "segment": "伺服控制", "leader": true, "listed": true, "market": "CN", "ticker": "002747.SZ", "tags": ["伺服+本体", "工业机器人"] },
+  { "id": "jaka", "label": "节卡机器人", "segment": "工业本体", "leader": true, "listed": false, "market": "CN", "ticker": "-", "tags": ["协作机器人", "未上市"] },
+  { "id": "aubo", "label": "遨博智能", "segment": "工业本体", "leader": false, "listed": false, "market": "CN", "ticker": "-", "tags": ["协作机器人", "未上市"] },
+  { "id": "siasun", "label": "新松机器人", "segment": "工业本体", "leader": true, "listed": true, "market": "CN", "ticker": "300024.SZ", "tags": ["工业机器人", "系统集成"] },
+  { "id": "geekplus", "label": "极智嘉", "segment": "移动机器人", "leader": true, "listed": false, "market": "CN", "ticker": "-", "tags": ["仓储AMR", "未上市"] },
+  { "id": "hairobotics", "label": "海柔创新", "segment": "移动机器人", "leader": true, "listed": false, "market": "CN", "ticker": "-", "tags": ["箱式仓储机器人", "未上市"] },
+  { "id": "ecovacs", "label": "科沃斯", "segment": "服务机器人", "leader": true, "listed": true, "market": "CN", "ticker": "603486.SH", "tags": ["家用服务机器人"] },
+  { "id": "roborock", "label": "石头科技", "segment": "服务机器人", "leader": true, "listed": true, "market": "CN", "ticker": "688169.SH", "tags": ["扫地机器人"] },
+  { "id": "unitree", "label": "宇树科技", "segment": "人形机器人", "leader": true, "listed": false, "market": "CN", "ticker": "-", "tags": ["四足/人形", "未上市"] },
+  { "id": "agibot", "label": "智元机器人", "segment": "人形机器人", "leader": true, "listed": false, "market": "CN", "ticker": "-", "tags": ["人形机器人", "未上市"] },
+  { "id": "byd", "label": "比亚迪", "segment": "下游应用", "leader": true, "listed": true, "market": "CN", "ticker": "002594.SZ", "tags": ["汽车制造应用"] },
+  { "id": "jdlog", "label": "京东物流", "segment": "下游应用", "leader": true, "listed": true, "market": "HK", "ticker": "2618.HK", "tags": ["仓储自动化应用"] }
+]

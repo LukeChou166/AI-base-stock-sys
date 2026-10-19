@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>量化研究主页</title>
+    <link rel="stylesheet" href="../assets/css/styles.css" />
+    <script src="https://cdn.jsdelivr.net/npm/chart.js" defer></script>
+    <script src="../assets/js/home.js" defer></script>
+  </head>
+  <body>
+    <header class="topbar">
+      <h1>量化研究主页</h1>
+      <p>宏观监控 + 行业图谱入口</p>
+    </header>
+
+    <main class="home-layout">
+      <section class="panel">
+        <h2>宏观指标看板</h2>
+        <div class="macro-grid">
+          <a class="macro-card macro-link-card" href="./pboc-gold.html">
+            <div class="macro-title">黄金价格</div>
+            <div id="goldValue" class="macro-value">--</div>
+            <div class="macro-meta">单位：USD/oz（FRED） | 点击查看央行黄金月度示例图（非官方序列）</div>
+          </a>
+          <article class="macro-card">
+            <div class="macro-title">美债规模</div>
+            <div id="debtValue" class="macro-value">--</div>
+            <div class="macro-meta">单位：USD Trillion（FRED）</div>
+          </article>
+          <article class="macro-card">
+            <div class="macro-title">10Y美债收益率</div>
+            <div id="yieldValue" class="macro-value">--</div>
+            <div class="macro-meta">单位：%（MacroMicro + FRED兜底）</div>
+          </article>
+        </div>
+        <div id="macroStatus" class="source-status">数据源：加载中...</div>
+      </section>
+
+      <div id="macroDualRow" style="display:flex;flex-wrap:nowrap;gap:16px;align-items:flex-start;overflow-x:auto;">
+        <section class="panel" style="flex:0 0 calc(50% - 8px);min-width:520px;">
+          <h2>10Y美债收益率（实时源）</h2>
+          <p class="home-desc">
+            数据来源：
+            <a href="https://sc.macromicro.me/charts/75/10-year-bond-yield-us-mid14" target="_blank" rel="noreferrer">
+              MacroMicro 图表页
+            </a>
+          </p>
+          <iframe
+            class="macro-iframe"
+            src="https://sc.macromicro.me/charts/75/10-year-bond-yield-us-mid14"
+            title="10Y US Treasury Yield"
+            loading="lazy"
+          ></iframe>
+        </section>
+
+        <section class="panel" style="flex:0 0 calc(50% - 8px);min-width:520px;">
+          <h2>美债规模（实时源）</h2>
+          <p class="home-desc">
+            数据来源：
+            <a href="https://sc.macromicro.me/series/5554/us-federal-debt-total" target="_blank" rel="noreferrer">
+              MacroMicro 系列页
+            </a>
+          </p>
+          <iframe
+            class="macro-iframe"
+            src="https://sc.macromicro.me/series/5554/us-federal-debt-total"
+            title="US Federal Debt Total"
+            loading="lazy"
+          ></iframe>
+        </section>
+      </div>
+
+      <section class="panel">
+        <h2>子页面入口</h2>
+        <p class="home-desc">可交易版产业链图谱与相关专题页，进入后可查看链路、公司、股价与财务结构。</p>
+        <a class="flow-link home-entry-link" href="./index.html">进入可交易版芯片产业链图谱</a>
+        <a class="flow-link home-entry-link" href="./robot.html">进入可交易版机器人产业链图谱</a>
+        <a class="flow-link home-entry-link" href="./fusion.html">进入可交易版可控核聚变产业图谱</a>
+        <a class="flow-link home-entry-link" href="./quantum.html">进入可交易版量子计算产业图谱</a>
+        <a class="flow-link home-entry-link" href="./csrc-history.html">查看历任中国证监会主席沿革</a>
+        <a class="flow-link home-entry-link" href="./investment-calendar.html">进入投资日历与每日定时检测</a>
+      </section>
+
+      <section class="panel">
+        <h2>复盘入口</h2>
+        <p class="home-desc">每日复盘（无后端版）：按日期记录、AI 草稿模板、历史筛选与 Markdown 导出。</p>
+        <a class="flow-link home-entry-link" href="./review.html">进入每日复盘系统（无后端版）</a>
+      </section>
+
+      <section class="panel">
+        <h2>量化指标入口</h2>
+        <p class="home-desc">A 股市场年初至今涨跌幅排行，支持涨幅榜 / 跌幅榜与 ST、停牌过滤。</p>
+        <a class="flow-link home-entry-link" href="./quant-metrics.html">进入量化指标（A股年初至今涨跌榜）</a>
+      </section>
+    </main>
+  </body>
+</html>

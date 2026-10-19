@@ -1,0 +1,17 @@
+{
+  "asOf": "2026-05-17",
+  "topGainers": [
+    { "code": "301666", "name": "大普微-UW", "price": 680.0, "dayPct": 0, "amount": 125000000, "ytdPct": 1375.69 },
+    { "code": "688808", "name": "联讯仪器", "price": 1170.0, "dayPct": 2.35, "amount": 98000000, "ytdPct": 1328.92 },
+    { "code": "688820", "name": "盛合晶微", "price": 18384, "dayPct": -1.12, "amount": 210000000, "ytdPct": 834.15 },
+    { "code": "688818", "name": "电科蓝天", "price": 7854, "dayPct": 0.85, "amount": 156000000, "ytdPct": 729.36 },
+    { "code": "301531", "name": "C春光集", "price": 9250, "dayPct": 3.21, "amount": 87000000, "ytdPct": 595.49 }
+  ],
+  "topLosers": [
+    { "code": "688287", "name": "观典防务", "price": 93, "dayPct": 0, "amount": 1200000, "ytdPct": -84.85 },
+    { "code": "300391", "name": "长药控股", "price": 210, "dayPct": -2.1, "amount": 8900000, "ytdPct": -78.16 },
+    { "code": "300344", "name": "立方数科", "price": 185, "dayPct": -1.5, "amount": 5600000, "ytdPct": -72.4 },
+    { "code": "300208", "name": "青岛中程", "price": 142, "dayPct": 0, "amount": 3200000, "ytdPct": -68.9 },
+    { "code": "600804", "name": "退市鹏博", "price": 38, "dayPct": 0, "amount": 800000, "ytdPct": -65.2 }
+  ]
+}

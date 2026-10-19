@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>可交易版可控核聚变产业图谱</title>
+    <link rel="stylesheet" href="../assets/css/styles.css" />
+    <script
+      src="https://unpkg.com/vis-network@9.1.9/dist/vis-network.min.js"
+      defer
+    ></script>
+    <script src="../assets/js/fusion.js" defer></script>
+  </head>
+  <body>
+    <header class="topbar">
+      <h1>可交易版可控核聚变产业图谱</h1>
+      <p>路线-材料-工程集成-应用全链路，覆盖国内外核心公司</p>
+      <p><a class="topbar-link" href="./home.html">返回主页</a></p>
+    </header>
+
+    <section class="key-flow-wrap">
+      <div class="key-flow-title">关键环节导航</div>
+      <div id="keyFlowNav" class="key-flow-nav"></div>
+    </section>
+
+    <main class="layout">
+      <aside class="panel controls">
+        <h2>筛选与视图</h2>
+        <label class="control-label" for="segmentSelect">选择环节</label>
+        <select id="segmentSelect"><option value="all">全部环节</option></select>
+
+        <label class="check-line">
+          <input type="checkbox" id="leadersOnly" />
+          仅显示龙头主体
+        </label>
+        <label class="check-line">
+          <input type="checkbox" id="showLegend" checked />
+          显示图例说明
+        </label>
+        <button id="resetViewBtn" class="btn">重置视图</button>
+        <div id="sourceStatus" class="source-status">数据源：加载中...</div>
+        <hr />
+        <h3>节点详情</h3>
+        <div id="nodeDetails" class="details empty">点击图中节点查看主体信息与标签</div>
+      </aside>
+
+      <section class="panel graph-panel">
+        <div id="network"></div>
+        <div id="graphError" class="graph-error hidden"></div>
+        <div id="legend" class="legend"></div>
+      </section>
+
+      <aside class="panel factors">
+        <h2>交易因子提示</h2>
+        <ul>
+          <li><strong>里程碑</strong>：Q值、脉冲时长、装置点火节点是主题催化核心。</li>
+          <li><strong>资本开支</strong>：示范堆与科研装置建设驱动上游设备订单。</li>
+          <li><strong>政策支持</strong>：国家项目立项与国际协作进展影响风险偏好。</li>
+          <li><strong>工程兑现</strong>：从实验验证到工程交付的节奏决定业绩兑现。</li>
+        </ul>
+      </aside>
+    </main>
+  </body>
+</html>

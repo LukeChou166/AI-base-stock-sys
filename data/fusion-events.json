@@ -1,0 +1,30 @@
+[
+  {
+    "id": "none",
+    "name": "无事件冲击",
+    "description": "基线场景",
+    "impacts": []
+  },
+  {
+    "id": "ignition_milestone",
+    "name": "点火/高Q值里程碑突破",
+    "description": "核心物理里程碑突破提升产业风险偏好。",
+    "impacts": [
+      { "nodeId": "cfs", "shock": 0.9 },
+      { "nodeId": "tokamak_energy", "shock": 0.82 },
+      { "nodeId": "western_sc", "shock": 0.66 },
+      { "nodeId": "yingjie", "shock": 0.6 }
+    ]
+  },
+  {
+    "id": "demo_reactor_capex",
+    "name": "示范堆建设Capex上修",
+    "description": "工程化投入上升，带动设备与EPC链条。",
+    "impacts": [
+      { "nodeId": "cnec", "shock": 0.77 },
+      { "nodeId": "cnnc", "shock": 0.74 },
+      { "nodeId": "shanghai_elec", "shock": 0.62 },
+      { "nodeId": "binglun", "shock": 0.58 }
+    ]
+  }
+]

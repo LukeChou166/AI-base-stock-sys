@@ -1,0 +1,23 @@
+[
+  { "id": "q_ibm", "label": "IBM", "segment": "量子芯片", "ticker": "IBM", "market": "US", "listed": true, "leader": true, "tags": ["超导量子", "云平台"] },
+  { "id": "q_rigetti", "label": "Rigetti", "segment": "量子芯片", "ticker": "RGTI", "market": "US", "listed": true, "leader": false, "tags": ["超导量子", "量子云"] },
+  { "id": "q_origin", "label": "本源量子", "segment": "量子芯片", "ticker": "", "market": "CN", "listed": false, "leader": true, "tags": ["国产量子芯片", "量子操作系统"] },
+
+  { "id": "q_zurich", "label": "Zurich Instruments", "segment": "量子测控", "ticker": "", "market": "CH", "listed": false, "leader": true, "tags": ["测控仪器", "低温电子"] },
+  { "id": "q_quantware", "label": "QuantWare", "segment": "量子测控", "ticker": "", "market": "NL", "listed": false, "leader": false, "tags": ["量子硬件配套"] },
+  { "id": "q_qt", "label": "国盾量子", "segment": "量子测控", "ticker": "688027", "market": "CN", "listed": true, "leader": true, "tags": ["量子通信", "测控系统"] },
+
+  { "id": "q_classiq", "label": "Classiq", "segment": "量子软件", "ticker": "", "market": "IL", "listed": false, "leader": false, "tags": ["量子编译", "算法设计"] },
+  { "id": "q_zapata", "label": "Zapata AI", "segment": "量子软件", "ticker": "", "market": "US", "listed": false, "leader": false, "tags": ["量子算法", "企业应用"] },
+  { "id": "q_baidu", "label": "百度量子", "segment": "量子软件", "ticker": "BIDU", "market": "US", "listed": true, "leader": true, "tags": ["量易伏", "量子云服务"] },
+
+  { "id": "q_qkd", "label": "国科量子通信", "segment": "量子通信", "ticker": "", "market": "CN", "listed": false, "leader": false, "tags": ["QKD", "量子网络"] },
+  { "id": "q_idq", "label": "ID Quantique", "segment": "量子通信", "ticker": "", "market": "CH", "listed": false, "leader": true, "tags": ["量子密钥分发", "量子随机数"] },
+
+  { "id": "q_arqit", "label": "Arqit", "segment": "量子安全", "ticker": "ARQQ", "market": "US", "listed": true, "leader": false, "tags": ["后量子密码", "安全平台"] },
+  { "id": "q_pqshield", "label": "PQShield", "segment": "量子安全", "ticker": "", "market": "UK", "listed": false, "leader": true, "tags": ["后量子密码IP", "嵌入式安全"] },
+
+  { "id": "q_jpm", "label": "JPMorgan", "segment": "行业应用", "ticker": "JPM", "market": "US", "listed": true, "leader": true, "tags": ["金融优化", "量子试点"] },
+  { "id": "q_bmw", "label": "BMW", "segment": "行业应用", "ticker": "BMWYY", "market": "US", "listed": true, "leader": false, "tags": ["材料仿真", "制造优化"] },
+  { "id": "q_sinopec", "label": "中国石化量子团队", "segment": "行业应用", "ticker": "600028", "market": "CN", "listed": true, "leader": false, "tags": ["化工模拟", "工业优化"] }
+]

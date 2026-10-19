@@ -1,0 +1,16 @@
+[
+  { "from": "seg_route", "to": "seg_sc", "label": "磁体需求", "relation": "DEMANDS", "weight": 0.9 },
+  { "from": "seg_route", "to": "seg_material", "label": "真空低温需求", "relation": "DEMANDS", "weight": 0.82 },
+  { "from": "seg_route", "to": "seg_power", "label": "电源控制需求", "relation": "DEMANDS", "weight": 0.85 },
+  { "from": "seg_sc", "to": "seg_epc", "label": "磁体系统交付", "relation": "SUPPLIES_TO", "weight": 0.78 },
+  { "from": "seg_material", "to": "seg_epc", "label": "关键材料/真空系统", "relation": "SUPPLIES_TO", "weight": 0.74 },
+  { "from": "seg_power", "to": "seg_epc", "label": "控制与供电", "relation": "SUPPLIES_TO", "weight": 0.79 },
+  { "from": "seg_epc", "to": "seg_app", "label": "工程交付", "relation": "SUPPLIES_TO", "weight": 0.8 },
+
+  { "from": "cfs", "to": "western_sc", "label": "超导需求映射", "relation": "DEMANDS", "weight": 0.7 },
+  { "from": "tokamak_energy", "to": "asg", "label": "磁体系统", "relation": "DEMANDS", "weight": 0.65 },
+  { "from": "iter", "to": "siemens_energy", "label": "供电与系统", "relation": "DEMANDS", "weight": 0.61 },
+  { "from": "iter", "to": "cnnc", "label": "工程协同", "relation": "COLLABORATES", "weight": 0.58 },
+  { "from": "cnnc", "to": "cnec", "label": "工程体系", "relation": "SUPPLIES_TO", "weight": 0.77 },
+  { "from": "cnec", "to": "china_nuclear_power", "label": "应用端工程转化", "relation": "SUPPLIES_TO", "weight": 0.55 }
+]

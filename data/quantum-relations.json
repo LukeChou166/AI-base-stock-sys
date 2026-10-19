@@ -1,0 +1,34 @@
+[
+  { "from": "seg_chip", "to": "seg_control", "label": "驱动", "weight": 0.9 },
+  { "from": "seg_control", "to": "seg_software", "label": "支撑", "weight": 0.8 },
+  { "from": "seg_software", "to": "seg_security", "label": "协同", "weight": 0.7 },
+  { "from": "seg_security", "to": "seg_app", "label": "落地", "weight": 0.8 },
+  { "from": "seg_comm", "to": "seg_security", "label": "增强", "weight": 0.7 },
+
+  { "from": "q_ibm", "to": "seg_chip", "label": "belongs", "weight": 1.0 },
+  { "from": "q_rigetti", "to": "seg_chip", "label": "belongs", "weight": 0.9 },
+  { "from": "q_origin", "to": "seg_chip", "label": "belongs", "weight": 0.9 },
+
+  { "from": "q_zurich", "to": "seg_control", "label": "belongs", "weight": 0.9 },
+  { "from": "q_quantware", "to": "seg_control", "label": "belongs", "weight": 0.7 },
+  { "from": "q_qt", "to": "seg_control", "label": "belongs", "weight": 0.8 },
+
+  { "from": "q_classiq", "to": "seg_software", "label": "belongs", "weight": 0.8 },
+  { "from": "q_zapata", "to": "seg_software", "label": "belongs", "weight": 0.7 },
+  { "from": "q_baidu", "to": "seg_software", "label": "belongs", "weight": 0.9 },
+
+  { "from": "q_qkd", "to": "seg_comm", "label": "belongs", "weight": 0.7 },
+  { "from": "q_idq", "to": "seg_comm", "label": "belongs", "weight": 0.9 },
+
+  { "from": "q_arqit", "to": "seg_security", "label": "belongs", "weight": 0.7 },
+  { "from": "q_pqshield", "to": "seg_security", "label": "belongs", "weight": 0.9 },
+
+  { "from": "q_jpm", "to": "seg_app", "label": "belongs", "weight": 0.8 },
+  { "from": "q_bmw", "to": "seg_app", "label": "belongs", "weight": 0.7 },
+  { "from": "q_sinopec", "to": "seg_app", "label": "belongs", "weight": 0.7 },
+
+  { "from": "q_ibm", "to": "q_zurich", "label": "合作", "weight": 0.6 },
+  { "from": "q_origin", "to": "q_baidu", "label": "生态", "weight": 0.6 },
+  { "from": "q_idq", "to": "q_pqshield", "label": "安全协同", "weight": 0.6 },
+  { "from": "q_baidu", "to": "q_jpm", "label": "应用探索", "weight": 0.5 }
+]

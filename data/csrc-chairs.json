@@ -1,0 +1,92 @@
+[
+  {
+    "id": "liu_hongru",
+    "name": "刘鸿儒",
+    "tenure": "1992-1995",
+    "periodStart": 1992,
+    "periodEnd": 1995,
+    "outcome": "卸任后转任其他金融与研究工作，后正常退休。",
+    "notes": ["首任证监会主席", "参与早期资本市场制度建设"]
+  },
+  {
+    "id": "zhou_daojiong",
+    "name": "周道炯",
+    "tenure": "1995-1997",
+    "periodStart": 1995,
+    "periodEnd": 1997,
+    "outcome": "卸任后任全国社保基金理事会理事长等职，后正常退休。",
+    "notes": ["推动监管框架完善"]
+  },
+  {
+    "id": "zhou_zhengqing",
+    "name": "周正庆",
+    "tenure": "1997-2000",
+    "periodStart": 1997,
+    "periodEnd": 2000,
+    "outcome": "卸任后在金融监管与行业组织任职，后正常退休。",
+    "notes": ["任内市场制度继续规范化"]
+  },
+  {
+    "id": "zhou_xiaochuan",
+    "name": "周小川",
+    "tenure": "2000-2002",
+    "periodStart": 2000,
+    "periodEnd": 2002,
+    "outcome": "后任中国人民银行行长（2002-2018），后正常退休。",
+    "notes": ["后续在宏观金融政策领域影响深远"]
+  },
+  {
+    "id": "shang_fulin",
+    "name": "尚福林",
+    "tenure": "2002-2011",
+    "periodStart": 2002,
+    "periodEnd": 2011,
+    "outcome": "后任银监会主席、全国政协经济委员会主任等，后正常退休。",
+    "notes": ["任期较长", "经历股权分置改革时期"]
+  },
+  {
+    "id": "guo_shuqing",
+    "name": "郭树清",
+    "tenure": "2011-2013",
+    "periodStart": 2011,
+    "periodEnd": 2013,
+    "outcome": "后任山东省省长、央行副行长、银保监会主席等，后卸任退休。",
+    "notes": ["后续在金融监管体系中继续任职"]
+  },
+  {
+    "id": "xiao_gang",
+    "name": "肖钢",
+    "tenure": "2013-2016",
+    "periodStart": 2013,
+    "periodEnd": 2016,
+    "outcome": "卸任后转任全国政协相关职务，后退休。",
+    "notes": ["任内经历市场大幅波动阶段"]
+  },
+  {
+    "id": "liu_shiyu",
+    "name": "刘士余",
+    "tenure": "2016-2019",
+    "periodStart": 2016,
+    "periodEnd": 2019,
+    "outcome": "卸任后任供销总社党组副书记；2019年主动投案，后受党纪政务处分。",
+    "notes": ["后续经历纪律审查处理"]
+  },
+  {
+    "id": "yi_huiman",
+    "name": "易会满",
+    "tenure": "2019-2024",
+    "periodStart": 2019,
+    "periodEnd": 2024,
+    "outcome": "2024年卸任证监会主席，属正常职务调整。",
+    "notes": ["任内市场改革与注册制推进"]
+  },
+  {
+    "id": "wu_qing",
+    "name": "吴清",
+    "tenure": "2024-至今",
+    "periodStart": 2024,
+    "periodEnd": 2026,
+    "outcome": "现任证监会主席（截至当前时间）。",
+    "notes": ["在任"]
+  }
+]

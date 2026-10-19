@@ -1,0 +1,170 @@
+{
+  "nvidia": {
+    "currency": "USD(B)",
+    "years": [
+      { "year": "2024", "revenue": 60.92, "netProfit": 29.76 },
+      { "year": "2025", "revenue": 130.5, "netProfit": 72.88 },
+      { "year": "2026", "revenue": 215.94, "netProfit": 120.07 }
+    ],
+    "sources": [
+      "https://stockanalysis.com/stocks/nvda/financials/",
+      "https://investor.nvidia.com/financial-info/financial-reports/default.aspx"
+    ]
+  },
+  "msft": {
+    "currency": "USD(B)",
+    "years": [
+      { "year": "2023", "revenue": 211.92, "netProfit": 72.36 },
+      { "year": "2024", "revenue": 245.12, "netProfit": 88.14 },
+      { "year": "2025", "revenue": 281.72, "netProfit": 101.83 }
+    ],
+    "sources": [
+      "https://stockanalysis.com/stocks/msft/financials/",
+      "https://www.microsoft.com/en-us/investor/annual-reports"
+    ]
+  },
+  "intel": {
+    "currency": "USD(B)",
+    "years": [
+      { "year": "2023", "revenue": 54.228, "netProfit": 1.689 },
+      { "year": "2024", "revenue": 53.101, "netProfit": -18.756 },
+      { "year": "2025", "revenue": 52.853, "netProfit": -0.267 }
+    ],
+    "sources": [
+      "https://www.intc.com/financial-info/income-statement",
+      "https://stockanalysis.com/stocks/intc/financials/"
+    ]
+  },
+  "naura": {
+    "currency": "CNY(B)",
+    "years": [
+      { "year": "2023", "revenue": 22.079, "netProfit": 3.899 },
+      { "year": "2024", "revenue": 29.838, "netProfit": 5.621 },
+      { "year": "2025", "revenue": 39.353, "netProfit": 5.522 }
+    ],
+    "sources": [
+      "https://finance.yahoo.com/quote/002371.SZ/financials/",
+      "https://wap.eastmoney.com/a/202604173709291685.html"
+    ]
+  },
+  "smic": {
+    "currency": "CNY(B)",
+    "years": [
+      { "year": "2023", "revenue": 45.25, "netProfit": 4.823 },
+      { "year": "2024", "revenue": 57.796, "netProfit": 3.699 },
+      { "year": "2025", "revenue": 67.323, "netProfit": 5.041 }
+    ],
+    "sources": [
+      "https://vip.stock.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?stockid=688981&id=12023502",
+      "http://en.c114.com.cn/577/a1307834.html"
+    ]
+  },
+  "jcet": {
+    "currency": "CNY(B)",
+    "years": [
+      { "year": "2023", "revenue": 29.66, "netProfit": 1.47 },
+      { "year": "2024", "revenue": 35.96, "netProfit": 1.61 },
+      { "year": "2025", "revenue": 38.87, "netProfit": 1.57 }
+    ],
+    "sources": [
+      "https://www.prnewswire.com/news-releases/jcet-releases-2025-annual-report-posts-record-high-full-year-revenue-and-higher-profit-before-tax-302738504.html",
+      "https://www.163.com/money/article/KQO8F97O00259SAH.html"
+    ]
+  },
+  "asml": {
+    "currency": "EUR(B)",
+    "years": [
+      { "year": "2023", "revenue": 27.559, "netProfit": 7.839 },
+      { "year": "2024", "revenue": 28.263, "netProfit": 7.572 },
+      { "year": "2025", "revenue": 32.667, "netProfit": 9.609 }
+    ],
+    "sources": [
+      "https://stockanalysis.com/stocks/asml/financials/",
+      "https://www.asml.com/investors/annual-report"
+    ]
+  },
+  "broadcom": {
+    "currency": "USD(B)",
+    "years": [
+      { "year": "2023", "revenue": 35.819, "netProfit": 14.082 },
+      { "year": "2024", "revenue": 51.574, "netProfit": 5.895 },
+      { "year": "2025", "revenue": 63.887, "netProfit": 23.126 }
+    ],
+    "sources": [
+      "https://stockanalysis.com/stocks/avgo/financials/",
+      "https://investors.broadcom.com/news-releases/news-release-details/broadcom-inc-announces-fourth-quarter-and-fiscal-year-2025"
+    ]
+  },
+  "cambricon": {
+    "currency": "CNY(B)",
+    "years": [
+      { "year": "2023", "revenue": 0.709, "netProfit": -0.848 },
+      { "year": "2024", "revenue": 1.174, "netProfit": -0.452 },
+      { "year": "2025", "revenue": 6.497, "netProfit": 2.059 }
+    ],
+    "sources": [
+      "https://finance.yahoo.com/quote/688256.SS/financials/",
+      "https://wallstreetcn.com/articles/3767362"
+    ]
+  },
+  "tfme": {
+    "currency": "CNY(B)",
+    "years": [
+      { "year": "2023", "revenue": 22.269, "netProfit": 0.169 },
+      { "year": "2024", "revenue": 23.882, "netProfit": 0.678 },
+      { "year": "2025", "revenue": 27.921, "netProfit": 1.219 }
+    ],
+    "sources": [
+      "https://finance.yahoo.com/quote/002156.SZ/financials/",
+      "https://www.stcn.com/article/detail/3760924.html"
+    ]
+  },
+  "byd": {
+    "currency": "CNY(B)",
+    "years": [
+      { "year": "2023", "revenue": 602.32, "netProfit": 30.04 },
+      { "year": "2024", "revenue": 777.1, "netProfit": 40.25 },
+      { "year": "2025", "revenue": 803.96, "netProfit": 32.62 }
+    ],
+    "sources": [
+      "https://finance.yahoo.com/quote/1211.HK/financials/",
+      "https://www.bydglobal.com/cn/en/BYD_ENInvestor/InvestorAnnals_mob.html"
+    ]
+  },
+  "amzn": {
+    "currency": "USD(B)",
+    "years": [
+      { "year": "2023", "revenue": 574.785, "netProfit": 30.425 },
+      { "year": "2024", "revenue": 637.959, "netProfit": 59.248 },
+      { "year": "2025", "revenue": 716.924, "netProfit": 77.67 }
+    ],
+    "sources": [
+      "https://stockanalysis.com/stocks/amzn/financials/",
+      "https://ir.aboutamazon.com/news-release/news-release-details/2026/Amazon-com-Announces-Fourth-Quarter-Results/"
+    ]
+  },
+  "fii": {
+    "currency": "CNY(B)",
+    "years": [
+      { "year": "2023", "revenue": 476.34, "netProfit": 21.05 },
+      { "year": "2024", "revenue": 531.8, "netProfit": 23.86 },
+      { "year": "2025", "revenue": 603.2, "netProfit": 28.47 }
+    ],
+    "sources": [
+      "https://finance.yahoo.com/quote/601138.SS/financials/",
+      "https://stockanalysis.com/quote/sha/601138/financials/"
+    ]
+  },
+  "tsmc": {
+    "currency": "USD(B)",
+    "years": [
+      { "year": "2023", "revenue": 70.6, "netProfit": 27.817 },
+      { "year": "2024", "revenue": 88.27, "netProfit": 35.327 },
+      { "year": "2025", "revenue": 122.27, "netProfit": 54.12 }
+    ],
+    "sources": [
+      "https://stockanalysis.com/stocks/tsm/financials/",
+      "https://www.macrotrends.net/stocks/charts/TSM/taiwan-semiconductor-manufacturing/revenue"
+    ]
+  }
+}

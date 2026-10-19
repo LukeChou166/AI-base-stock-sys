@@ -1,0 +1,26 @@
+[
+  { "id": "iter", "label": "ITER Organization", "segment": "聚变路线", "leader": true, "listed": false, "market": "INTL", "ticker": "-", "tags": ["国际托卡马克", "科研基建"] },
+  { "id": "cfs", "label": "Commonwealth Fusion Systems", "segment": "聚变路线", "leader": true, "listed": false, "market": "US", "ticker": "-", "tags": ["高温超导托卡马克"] },
+  { "id": "tokamak_energy", "label": "Tokamak Energy", "segment": "聚变路线", "leader": true, "listed": false, "market": "UK", "ticker": "-", "tags": ["球形托卡马克"] },
+  { "id": "tae", "label": "TAE Technologies", "segment": "聚变路线", "leader": true, "listed": false, "market": "US", "ticker": "-", "tags": ["FRC路线"] },
+  { "id": "helion", "label": "Helion Energy", "segment": "聚变路线", "leader": true, "listed": false, "market": "US", "ticker": "-", "tags": ["脉冲聚变"] },
+
+  { "id": "western_sc", "label": "西部超导", "segment": "超导与磁体", "leader": true, "listed": true, "market": "CN", "ticker": "688122.SH", "tags": ["超导材料"] },
+  { "id": "asg", "label": "ASG Superconductors", "segment": "超导与磁体", "leader": false, "listed": false, "market": "IT", "ticker": "-", "tags": ["磁体系统"] },
+  { "id": "oxford", "label": "Oxford Instruments", "segment": "超导与磁体", "leader": false, "listed": true, "market": "UK", "ticker": "OXIG.L", "tags": ["低温与超导"] },
+
+  { "id": "guoguang", "label": "国光电气", "segment": "真空低温材料", "leader": false, "listed": true, "market": "CN", "ticker": "688776.SH", "tags": ["真空器件"] },
+  { "id": "binglun", "label": "冰轮环境", "segment": "真空低温材料", "leader": false, "listed": true, "market": "CN", "ticker": "000811.SZ", "tags": ["低温工程"] },
+  { "id": "bruker", "label": "Bruker", "segment": "真空低温材料", "leader": false, "listed": true, "market": "US", "ticker": "BRKR", "tags": ["超导相关设备"] },
+
+  { "id": "yingjie", "label": "英杰电气", "segment": "电源与控制", "leader": true, "listed": true, "market": "CN", "ticker": "300820.SZ", "tags": ["高功率电源"] },
+  { "id": "nari", "label": "国电南瑞", "segment": "电源与控制", "leader": false, "listed": true, "market": "CN", "ticker": "600406.SH", "tags": ["控制系统"] },
+  { "id": "siemens_energy", "label": "Siemens Energy", "segment": "电源与控制", "leader": false, "listed": true, "market": "DE", "ticker": "ENR.DE", "tags": ["电力系统"] },
+
+  { "id": "cnnc", "label": "中核集团", "segment": "工程集成", "leader": true, "listed": false, "market": "CN", "ticker": "-", "tags": ["核工程体系"] },
+  { "id": "cnec", "label": "中国核建", "segment": "工程集成", "leader": true, "listed": true, "market": "CN", "ticker": "601611.SH", "tags": ["核工程EPC"] },
+  { "id": "shanghai_elec", "label": "上海电气", "segment": "工程集成", "leader": false, "listed": true, "market": "CN", "ticker": "601727.SH", "tags": ["重型装备"] },
+
+  { "id": "china_nuclear_power", "label": "中国核电", "segment": "应用与能源", "leader": true, "listed": true, "market": "CN", "ticker": "601985.SH", "tags": ["核电运营"] },
+  { "id": "edf", "label": "EDF", "segment": "应用与能源", "leader": false, "listed": true, "market": "FR", "ticker": "EDF.PA", "tags": ["能源运营"] }
+]

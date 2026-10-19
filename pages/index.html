@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>可交易版芯片产业链图谱</title>
+    <link rel="stylesheet" href="../assets/css/styles.css" />
+    <script
+      src="https://unpkg.com/vis-network@9.1.9/dist/vis-network.min.js"
+      defer
+    ></script>
+    <script src="../assets/js/app.js" defer></script>
+  </head>
+  <body>
+    <header class="topbar">
+      <h1>可交易版芯片产业链图谱</h1>
+      <p>面向自动交易研究：上下游关系、龙头标注、事件与交易因子映射</p>
+      <p><a class="topbar-link" href="./home.html">返回主页</a></p>
+    </header>
+
+    <section class="key-flow-wrap">
+      <div class="key-flow-title">关键环节导航（点击箭头跳转）</div>
+      <div id="keyFlowNav" class="key-flow-nav"></div>
+    </section>
+
+    <main class="layout">
+      <aside class="panel controls">
+        <h2>筛选与视图</h2>
+
+        <label class="control-label" for="segmentSelect">选择环节</label>
+        <select id="segmentSelect">
+          <option value="all">全部环节</option>
+        </select>
+
+        <label class="check-line">
+          <input type="checkbox" id="leadersOnly" />
+          仅显示龙头公司
+        </label>
+
+        <label class="check-line">
+          <input type="checkbox" id="showLegend" checked />
+          显示图例说明
+        </label>
+
+        <label class="control-label top-gap" for="eventSelect">事件场景</label>
+        <select id="eventSelect">
+          <option value="none">无事件冲击</option>
+        </select>
+
+        <button id="resetViewBtn" class="btn">重置视图</button>
+        <div id="sourceStatus" class="source-status">数据源：加载中...</div>
+
+        <hr />
+
+        <h3>节点详情</h3>
+        <div id="nodeDetails" class="details empty">
+          点击图中节点查看公司信息与交易标签
+        </div>
+      </aside>
+
+      <section class="panel graph-panel">
+        <div id="network"></div>
+        <div id="legend" class="legend"></div>
+      </section>
+
+      <aside class="panel factors">
+        <h2>因子看板</h2>
+        <div class="score-card">
+          <div class="score-title">事件冲击扩散分数</div>
+          <div id="shockScore" class="score-value">--</div>
+        </div>
+        <div class="score-card">
+          <div class="score-title">龙头传导分数</div>
+          <div id="leaderScore" class="score-value">--</div>
+        </div>
+
+        <h3>候选标的（当前场景Top）</h3>
+        <div id="topCandidates" class="details compact empty">
+          请选择事件场景后查看候选标的
+        </div>
+
+        <h3>交易因子提示</h3>
+        <ul>
+          <li><strong>库存周期</strong>：去库末端 + 订单回升，优先关注设计与封测。</li>
+          <li><strong>Capex指引</strong>：云厂商/晶圆厂上修，利好设备与上游材料。</li>
+          <li><strong>稼动率</strong>：成熟制程稼动率回升，关注代工与功率链。</li>
+          <li><strong>价格与交期</strong>：存储涨价传导时，观察模组及控制器弹性。</li>
+        </ul>
+      </aside>
+    </main>
+  </body>
+</html>

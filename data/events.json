@@ -1,0 +1,48 @@
+[
+  {
+    "id": "none",
+    "name": "无事件冲击",
+    "description": "基线场景，不附加事件影响。",
+    "impacts": []
+  },
+  {
+    "id": "cloud_capex_up",
+    "name": "云厂商Capex上修",
+    "description": "下游云厂商增加算力投资，向上游传导至设计、代工与设备。",
+    "impacts": [
+      { "nodeId": "msft", "shock": 0.95 },
+      { "nodeId": "amzn", "shock": 0.92 },
+      { "nodeId": "nvidia", "shock": 0.9 },
+      { "nodeId": "tsmc", "shock": 0.82 },
+      { "nodeId": "ase", "shock": 0.68 },
+      { "nodeId": "asml", "shock": 0.62 },
+      { "nodeId": "naura", "shock": 0.52 }
+    ]
+  },
+  {
+    "id": "export_control_up",
+    "name": "出口管制升级",
+    "description": "高端设备受限与国产替代提速并存，冲击结构分化。",
+    "impacts": [
+      { "nodeId": "asml", "shock": -0.65 },
+      { "nodeId": "naura", "shock": 0.88 },
+      { "nodeId": "amec", "shock": 0.84 },
+      { "nodeId": "empyrean", "shock": 0.8 },
+      { "nodeId": "smic", "shock": 0.62 },
+      { "nodeId": "cambricon", "shock": 0.55 }
+    ]
+  },
+  {
+    "id": "inventory_restock",
+    "name": "库存去化结束并补库",
+    "description": "中下游去库结束，设计和封测弹性优先修复。",
+    "impacts": [
+      { "nodeId": "nvidia", "shock": 0.68 },
+      { "nodeId": "broadcom", "shock": 0.61 },
+      { "nodeId": "cambricon", "shock": 0.66 },
+      { "nodeId": "jcet", "shock": 0.73 },
+      { "nodeId": "tfme", "shock": 0.69 },
+      { "nodeId": "smic", "shock": 0.5 }
+    ]
+  }
+]

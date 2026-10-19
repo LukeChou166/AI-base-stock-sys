@@ -1,0 +1,32 @@
+{
+  "lastRunAt": "2026-05-01T06:55:14.751Z",
+  "lastStatus": "success",
+  "message": "Updated 15 events at 2026-05-01T06:55:14.750Z",
+  "history": [
+    {
+      "runAt": "2026-05-01T06:55:14.751Z",
+      "status": "success",
+      "message": "Updated 15 events at 2026-05-01T06:55:14.750Z"
+    },
+    {
+      "runAt": "2026-05-01T06:54:44.035Z",
+      "status": "success",
+      "message": "Updated 12 events at 2026-05-01T06:54:44.033Z; external_errors=微软: socket hang up"
+    },
+    {
+      "runAt": "2026-05-01T06:54:08.474Z",
+      "status": "success",
+      "message": "Updated 6 events at 2026-05-01T06:54:08.468Z; external_errors=英伟达: getaddrinfo ENOTFOUND data.sec.gov | 微软: getaddrinfo ENOTFOUND data.sec.gov | 亚马逊: getaddrinfo ENOTFOUND data.sec.gov"
+    },
+    {
+      "runAt": "2026-04-30T15:37:25.119Z",
+      "status": "success",
+      "message": "Updated 6 events at 2026-04-30T15:37:25.118Z"
+    },
+    {
+      "runAt": "2026-04-22T00:00:00.000Z",
+      "status": "seeded",
+      "message": "Created initial investment calendar files."
+    }
+  ]
+}

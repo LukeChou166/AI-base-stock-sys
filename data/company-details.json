@@ -1,0 +1,156 @@
+{
+  "naura": {
+    "period": "FY2025E",
+    "revenueComposition": [
+      { "name": "刻蚀设备", "ratio": 43 },
+      { "name": "薄膜沉积设备", "ratio": 35 },
+      { "name": "清洗与其他设备", "ratio": 22 }
+    ],
+    "profitComposition": [
+      { "name": "高毛利平台设备", "ratio": 56 },
+      { "name": "工艺服务与备件", "ratio": 24 },
+      { "name": "其他业务", "ratio": 20 }
+    ],
+    "highlights": ["国产替代推进", "多产品平台化", "下游晶圆厂扩产受益"],
+    "risks": ["晶圆厂Capex波动", "高端环节技术迭代压力"]
+  },
+  "amec": {
+    "period": "FY2025E",
+    "revenueComposition": [
+      { "name": "刻蚀设备", "ratio": 71 },
+      { "name": "MOCVD设备", "ratio": 18 },
+      { "name": "其他业务", "ratio": 11 }
+    ],
+    "profitComposition": [
+      { "name": "刻蚀主业", "ratio": 68 },
+      { "name": "服务与备件", "ratio": 20 },
+      { "name": "其他", "ratio": 12 }
+    ],
+    "highlights": ["先进制程渗透率提升", "海外客户拓展"],
+    "risks": ["验证周期长", "订单确认节奏不确定"]
+  },
+  "empyrean": {
+    "period": "FY2025E",
+    "revenueComposition": [
+      { "name": "EDA授权", "ratio": 64 },
+      { "name": "技术服务", "ratio": 21 },
+      { "name": "维护与其他", "ratio": 15 }
+    ],
+    "profitComposition": [
+      { "name": "核心EDA工具", "ratio": 72 },
+      { "name": "服务与维护", "ratio": 28 }
+    ],
+    "highlights": ["国产EDA替代", "本土客户覆盖扩张"],
+    "risks": ["生态成熟度挑战", "高端IP工具竞争激烈"]
+  },
+  "nvidia": {
+    "period": "FY2026Q1",
+    "revenueComposition": [
+      { "name": "数据中心", "ratio": 87 },
+      { "name": "游戏", "ratio": 9 },
+      { "name": "专业可视化与汽车", "ratio": 4 }
+    ],
+    "profitComposition": [
+      { "name": "数据中心GPU", "ratio": 90 },
+      { "name": "软件与网络生态", "ratio": 10 }
+    ],
+    "highlights": ["AI算力需求高增长", "CUDA生态壁垒"],
+    "risks": ["地缘政策限制", "云厂商自研ASIC替代"]
+  },
+  "smic": {
+    "period": "FY2025E",
+    "revenueComposition": [
+      { "name": "晶圆代工(8英寸)", "ratio": 33 },
+      { "name": "晶圆代工(12英寸)", "ratio": 58 },
+      { "name": "其他服务", "ratio": 9 }
+    ],
+    "profitComposition": [
+      { "name": "高稼动率产线", "ratio": 62 },
+      { "name": "特色工艺平台", "ratio": 26 },
+      { "name": "其他", "ratio": 12 }
+    ],
+    "highlights": ["成熟制程高稼动", "国产链协同增强"],
+    "risks": ["资本开支持续高位", "价格竞争压力"]
+  },
+  "jcet": {
+    "period": "FY2025E",
+    "revenueComposition": [
+      { "name": "先进封装", "ratio": 46 },
+      { "name": "传统封测", "ratio": 39 },
+      { "name": "测试与其他", "ratio": 15 }
+    ],
+    "profitComposition": [
+      { "name": "先进封装", "ratio": 59 },
+      { "name": "高端测试", "ratio": 24 },
+      { "name": "其他", "ratio": 17 }
+    ],
+    "highlights": ["AI相关封装需求提升", "大客户订单改善"],
+    "risks": ["景气波动导致利用率下行", "扩产折旧上升"]
+  },
+  "tfme": {
+    "period": "FY2025E",
+    "revenueComposition": [
+      { "name": "封装业务", "ratio": 63 },
+      { "name": "测试业务", "ratio": 27 },
+      { "name": "其他", "ratio": 10 }
+    ],
+    "profitComposition": [
+      { "name": "高端封装", "ratio": 48 },
+      { "name": "测试", "ratio": 34 },
+      { "name": "其他", "ratio": 18 }
+    ],
+    "highlights": ["海外客户链条稳定", "先进封装能力提升"],
+    "risks": ["客户集中度高", "汇率波动影响"]
+  },
+  "msft": {
+    "period": "FY2025Q4",
+    "revenueComposition": [
+      { "name": "智能云", "ratio": 43 },
+      { "name": "生产力与业务流程", "ratio": 33 },
+      { "name": "个人计算", "ratio": 24 }
+    ],
+    "profitComposition": [
+      { "name": "云与订阅软件", "ratio": 79 },
+      { "name": "其他业务", "ratio": 21 }
+    ],
+    "highlights": ["Azure增长带动Capex", "AI应用商业化"],
+    "risks": ["云竞争加剧", "AI投入回报周期不确定"]
+  },
+  "fii": {
+    "period": "FY2025E",
+    "revenueComposition": [
+      { "name": "云计算/AI服务器与网络设备", "ratio": 58 },
+      { "name": "通信及移动网络设备", "ratio": 24 },
+      { "name": "工业互联网与自动化业务", "ratio": 18 }
+    ],
+    "profitComposition": [
+      { "name": "AI服务器整机与高速网络产品", "ratio": 61 },
+      { "name": "规模化制造与供应链管理服务", "ratio": 27 },
+      { "name": "自动化与其他业务", "ratio": 12 }
+    ],
+    "highlights": [
+      "核心客户覆盖北美头部云厂商与国际品牌客户",
+      "AI服务器整机与高速交换机链条受益于算力Capex上行",
+      "具备大规模精密制造与全球交付能力"
+    ],
+    "risks": [
+      "客户集中度较高带来的订单波动风险",
+      "上游关键芯片与器件供给波动风险",
+      "行业价格竞争导致毛利率承压"
+    ]
+  },
+  "asml": {
+    "period": "FY2025E",
+    "revenueComposition": [
+      { "name": "EUV系统", "ratio": 52 },
+      { "name": "DUV系统", "ratio": 32 },
+      { "name": "服务与升级", "ratio": 16 }
+    ],
+    "profitComposition": [
+      { "name": "EUV设备", "ratio": 73 },
+      { "name": "服务业务", "ratio": 27 }
+    ],
+    "highlights": ["高端光刻唯一性", "先进制程长期需求"],
+    "risks": ["地缘限制与出口政策", "客户Capex周期"]
+  }
+}

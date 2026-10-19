@@ -1,0 +1,30 @@
+[
+  {
+    "id": "none",
+    "name": "无事件冲击",
+    "description": "基线场景",
+    "impacts": []
+  },
+  {
+    "id": "manufacturing_capex_up",
+    "name": "制造业Capex上行",
+    "description": "制造业自动化投资上行，带动本体与控制链景气。",
+    "impacts": [
+      { "nodeId": "inovance", "shock": 0.86 },
+      { "nodeId": "estun", "shock": 0.81 },
+      { "nodeId": "siasun", "shock": 0.72 },
+      { "nodeId": "leaderdrive", "shock": 0.66 }
+    ]
+  },
+  {
+    "id": "humanoid_mass_prod",
+    "name": "人形机器人量产提速",
+    "description": "人形机器人试产进入量产爬坡，执行器与减速器链条受益。",
+    "impacts": [
+      { "nodeId": "unitree", "shock": 0.92 },
+      { "nodeId": "agibot", "shock": 0.9 },
+      { "nodeId": "leaderdrive", "shock": 0.74 },
+      { "nodeId": "shuanghuan", "shock": 0.69 }
+    ]
+  }
+]

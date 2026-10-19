@@ -1,0 +1,291 @@
+{
+  "updatedAt": "2026-05-01T06:55:14.750Z",
+  "source": "sec.gov + local-fallback",
+  "events": [
+    {
+      "id": "evt_sec_msft_10-Q_20260128_38",
+      "date": "2026-01-28",
+      "companyId": "msft",
+      "companyName": "微软",
+      "ticker": "MSFT",
+      "market": "US",
+      "eventType": "财报",
+      "title": "SEC 10-Q 披露",
+      "importance": "high",
+      "summary": "来源 SEC：10-Q 于 2026-01-28 提交，报告期 2025-12-31，编号 0001193125-26-027207",
+      "tags": [
+        "SEC",
+        "10-Q",
+        "US"
+      ],
+      "source": "sec.gov",
+      "needsReview": false
+    },
+    {
+      "id": "evt_sec_nvidia_10-K_20260225_31",
+      "date": "2026-02-25",
+      "companyId": "nvidia",
+      "companyName": "英伟达",
+      "ticker": "NVDA",
+      "market": "US",
+      "eventType": "财报",
+      "title": "SEC 10-K 披露",
+      "importance": "high",
+      "summary": "来源 SEC：10-K 于 2026-02-25 提交，报告期 2026-01-25，编号 0001045810-26-000021",
+      "tags": [
+        "SEC",
+        "10-K",
+        "US"
+      ],
+      "source": "sec.gov",
+      "needsReview": false
+    },
+    {
+      "id": "evt_sec_nvidia_8-K_20260306_25",
+      "date": "2026-03-06",
+      "companyId": "nvidia",
+      "companyName": "英伟达",
+      "ticker": "NVDA",
+      "market": "US",
+      "eventType": "公告",
+      "title": "SEC 8-K 披露",
+      "importance": "medium",
+      "summary": "来源 SEC：8-K 于 2026-03-06 提交，报告期 2026-03-02，编号 0001045810-26-000024",
+      "tags": [
+        "SEC",
+        "8-K",
+        "US"
+      ],
+      "source": "sec.gov",
+      "needsReview": false
+    },
+    {
+      "id": "evt_sec_amzn_8-K_20260414_12",
+      "date": "2026-04-14",
+      "companyId": "amzn",
+      "companyName": "亚马逊",
+      "ticker": "AMZN",
+      "market": "US",
+      "eventType": "公告",
+      "title": "SEC 8-K 披露",
+      "importance": "medium",
+      "summary": "来源 SEC：8-K 于 2026-04-14 提交，报告期 2026-04-14，编号 0001104659-26-042880",
+      "tags": [
+        "SEC",
+        "8-K",
+        "US"
+      ],
+      "source": "sec.gov",
+      "needsReview": false
+    },
+    {
+      "id": "evt_sec_nvidia_8-K_20260427_1",
+      "date": "2026-04-27",
+      "companyId": "nvidia",
+      "companyName": "英伟达",
+      "ticker": "NVDA",
+      "market": "US",
+      "eventType": "公告",
+      "title": "SEC 8-K 披露",
+      "importance": "medium",
+      "summary": "来源 SEC：8-K 于 2026-04-27 提交，报告期 2026-04-24，编号 0001045810-26-000026",
+      "tags": [
+        "SEC",
+        "8-K",
+        "US"
+      ],
+      "source": "sec.gov",
+      "needsReview": false
+    },
+    {
+      "id": "evt_sec_amzn_8-K_20260429_3",
+      "date": "2026-04-29",
+      "companyId": "amzn",
+      "companyName": "亚马逊",
+      "ticker": "AMZN",
+      "market": "US",
+      "eventType": "公告",
+      "title": "SEC 8-K 披露",
+      "importance": "medium",
+      "summary": "来源 SEC：8-K 于 2026-04-29 提交，报告期 2026-04-29，编号 0001018724-26-000012",
+      "tags": [
+        "SEC",
+        "8-K",
+        "US"
+      ],
+      "source": "sec.gov",
+      "needsReview": false
+    },
+    {
+      "id": "evt_sec_msft_8-K_20260429_2",
+      "date": "2026-04-29",
+      "companyId": "msft",
+      "companyName": "微软",
+      "ticker": "MSFT",
+      "market": "US",
+      "eventType": "公告",
+      "title": "SEC 8-K 披露",
+      "importance": "medium",
+      "summary": "来源 SEC：8-K 于 2026-04-29 提交，报告期 2026-04-29，编号 0001193125-26-191457",
+      "tags": [
+        "SEC",
+        "8-K",
+        "US"
+      ],
+      "source": "sec.gov",
+      "needsReview": false
+    },
+    {
+      "id": "evt_sec_msft_10-Q_20260429_1",
+      "date": "2026-04-29",
+      "companyId": "msft",
+      "companyName": "微软",
+      "ticker": "MSFT",
+      "market": "US",
+      "eventType": "财报",
+      "title": "SEC 10-Q 披露",
+      "importance": "high",
+      "summary": "来源 SEC：10-Q 于 2026-04-29 提交，报告期 2026-03-31，编号 0001193125-26-191507",
+      "tags": [
+        "SEC",
+        "10-Q",
+        "US"
+      ],
+      "source": "sec.gov",
+      "needsReview": false
+    },
+    {
+      "id": "evt_sec_amzn_10-Q_20260430_1",
+      "date": "2026-04-30",
+      "companyId": "amzn",
+      "companyName": "亚马逊",
+      "ticker": "AMZN",
+      "market": "US",
+      "eventType": "财报",
+      "title": "SEC 10-Q 披露",
+      "importance": "high",
+      "summary": "来源 SEC：10-Q 于 2026-04-30 提交，报告期 2026-03-31，编号 0001018724-26-000014",
+      "tags": [
+        "SEC",
+        "10-Q",
+        "US"
+      ],
+      "source": "sec.gov",
+      "needsReview": false
+    },
+    {
+      "id": "evt_nvidia_20260502_0",
+      "date": "2026-05-02",
+      "companyId": "nvidia",
+      "companyName": "英伟达",
+      "ticker": "NVDA",
+      "market": "US",
+      "eventType": "财报",
+      "title": "季度财报窗口（自动检测）",
+      "importance": "high",
+      "summary": "英伟达 财报待人工复核。建议关注时间是否变更、管理层指引与超预期点。",
+      "tags": [
+        "财报",
+        "US",
+        "重点公司"
+      ],
+      "source": "auto-mvp",
+      "needsReview": true
+    },
+    {
+      "id": "evt_msft_20260505_1",
+      "date": "2026-05-05",
+      "companyId": "msft",
+      "companyName": "微软",
+      "ticker": "MSFT",
+      "market": "US",
+      "eventType": "发布会",
+      "title": "产品/战略发布活动（自动检测）",
+      "importance": "high",
+      "summary": "微软 发布会待人工复核。建议关注时间是否变更、管理层指引与超预期点。",
+      "tags": [
+        "发布会",
+        "US",
+        "重点公司"
+      ],
+      "source": "auto-mvp",
+      "needsReview": true
+    },
+    {
+      "id": "evt_amzn_20260508_2",
+      "date": "2026-05-08",
+      "companyId": "amzn",
+      "companyName": "亚马逊",
+      "ticker": "AMZN",
+      "market": "US",
+      "eventType": "业绩会",
+      "title": "管理层业绩沟通会（自动检测）",
+      "importance": "high",
+      "summary": "亚马逊 业绩会待人工复核。建议关注时间是否变更、管理层指引与超预期点。",
+      "tags": [
+        "业绩会",
+        "US",
+        "重点公司"
+      ],
+      "source": "auto-mvp",
+      "needsReview": true
+    },
+    {
+      "id": "evt_fii_20260511_3",
+      "date": "2026-05-11",
+      "companyId": "fii",
+      "companyName": "工业富联",
+      "ticker": "601138.SH",
+      "market": "CN",
+      "eventType": "其他",
+      "title": "重要公司事项（自动检测）",
+      "importance": "high",
+      "summary": "工业富联 其他待人工复核。建议关注时间是否变更、管理层指引与超预期点。",
+      "tags": [
+        "其他",
+        "CN",
+        "重点公司"
+      ],
+      "source": "auto-mvp",
+      "needsReview": true
+    },
+    {
+      "id": "evt_jcet_20260514_4",
+      "date": "2026-05-14",
+      "companyId": "jcet",
+      "companyName": "长电科技",
+      "ticker": "600584.SH",
+      "market": "CN",
+      "eventType": "财报",
+      "title": "季度财报窗口（自动检测）",
+      "importance": "medium",
+      "summary": "长电科技 财报待人工复核。建议关注时间是否变更、管理层指引与超预期点。",
+      "tags": [
+        "财报",
+        "CN",
+        "观察"
+      ],
+      "source": "auto-mvp",
+      "needsReview": true
+    },
+    {
+      "id": "evt_smic_20260517_5",
+      "date": "2026-05-17",
+      "companyId": "smic",
+      "companyName": "中芯国际",
+      "ticker": "688981.SH",
+      "market": "CN",
+      "eventType": "发布会",
+      "title": "产品/战略发布活动（自动检测）",
+      "importance": "high",
+      "summary": "中芯国际 发布会待人工复核。建议关注时间是否变更、管理层指引与超预期点。",
+      "tags": [
+        "发布会",
+        "CN",
+        "重点公司"
+      ],
+      "source": "auto-mvp",
+      "needsReview": true
+    }
+  ]
+}

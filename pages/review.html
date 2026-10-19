@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>每日复盘总览</title>
+    <link rel="stylesheet" href="../assets/css/styles.css" />
+    <script src="../assets/js/review.js" defer></script>
+  </head>
+  <body>
+    <header class="topbar">
+      <h1>每日复盘总览（无后端版）</h1>
+      <p>支持人工复盘与 AI 草稿，按日期回看</p>
+      <p><a class="topbar-link" href="./home.html">返回主页</a></p>
+    </header>
+    <main class="layout single-col">
+      <section class="panel">
+        <div class="quote-head">
+          <h2>复盘记录</h2>
+          <a class="flow-link" href="./review-editor.html">新建/编辑今日复盘</a>
+        </div>
+        <div class="review-filters">
+          <input id="keywordInput" type="text" placeholder="关键词（市场/策略/正文）" />
+          <input id="tagInput" type="text" placeholder="标签（如：半导体）" />
+        </div>
+        <div id="reviewList" class="company-grid"></div>
+      </section>
+    </main>
+  </body>
+</html>

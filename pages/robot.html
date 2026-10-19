@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>可交易版机器人产业链图谱</title>
+    <link rel="stylesheet" href="../assets/css/styles.css" />
+    <script
+      src="https://unpkg.com/vis-network@9.1.9/dist/vis-network.min.js"
+      defer
+    ></script>
+    <script src="../assets/js/robot.js" defer></script>
+  </head>
+  <body>
+    <header class="topbar">
+      <h1>可交易版机器人产业链图谱</h1>
+      <p>面向自动交易研究：零部件-本体-场景链路，含部分未上市公司</p>
+      <p><a class="topbar-link" href="./home.html">返回主页</a></p>
+    </header>
+
+    <section class="key-flow-wrap">
+      <div class="key-flow-title">关键环节导航</div>
+      <div id="keyFlowNav" class="key-flow-nav"></div>
+    </section>
+
+    <main class="layout">
+      <aside class="panel controls">
+        <h2>筛选与视图</h2>
+        <label class="control-label" for="segmentSelect">选择环节</label>
+        <select id="segmentSelect"><option value="all">全部环节</option></select>
+
+        <label class="check-line">
+          <input type="checkbox" id="leadersOnly" />
+          仅显示龙头公司
+        </label>
+        <label class="check-line">
+          <input type="checkbox" id="showLegend" checked />
+          显示图例说明
+        </label>
+        <button id="resetViewBtn" class="btn">重置视图</button>
+        <div id="sourceStatus" class="source-status">数据源：加载中...</div>
+        <hr />
+        <h3>节点详情</h3>
+        <div id="nodeDetails" class="details empty">点击图中节点查看公司信息与标签</div>
+      </aside>
+
+      <section class="panel graph-panel">
+        <div id="network"></div>
+        <div id="graphError" class="graph-error hidden"></div>
+        <div id="legend" class="legend"></div>
+      </section>
+
+      <aside class="panel factors">
+        <h2>交易因子提示</h2>
+        <ul>
+          <li><strong>渗透率</strong>：汽车/3C/物流渗透率上行时，本体与减速器弹性大。</li>
+          <li><strong>资本开支</strong>：制造业Capex恢复，集成与工控链受益。</li>
+          <li><strong>新品量产</strong>：人形机器人量产节点对执行器/传感器影响显著。</li>
+          <li><strong>海外订单</strong>：出口与全球产线导入节奏影响高端部件景气。</li>
+        </ul>
+      </aside>
+    </main>
+  </body>
+</html>

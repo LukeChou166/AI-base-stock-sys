@@ -1,0 +1,18 @@
+[
+  { "from": "seg_reducer", "to": "seg_body", "label": "核心关节件供给", "relation": "SUPPLIES_TO", "weight": 0.88 },
+  { "from": "seg_control", "to": "seg_body", "label": "控制驱动供给", "relation": "SUPPLIES_TO", "weight": 0.86 },
+  { "from": "seg_body", "to": "seg_mobile", "label": "平台延伸", "relation": "ENABLES", "weight": 0.72 },
+  { "from": "seg_body", "to": "seg_humanoid", "label": "技术迁移", "relation": "ENABLES", "weight": 0.69 },
+  { "from": "seg_mobile", "to": "seg_downstream", "label": "仓配应用", "relation": "SUPPLIES_TO", "weight": 0.81 },
+  { "from": "seg_service", "to": "seg_downstream", "label": "消费场景应用", "relation": "SUPPLIES_TO", "weight": 0.64 },
+
+  { "from": "hds", "to": "jaka", "label": "谐波减速器供给", "relation": "SUPPLIES_TO", "weight": 0.72 },
+  { "from": "leaderdrive", "to": "estun", "label": "国产谐波供给", "relation": "SUPPLIES_TO", "weight": 0.75 },
+  { "from": "shuanghuan", "to": "siasun", "label": "RV减速器供给", "relation": "SUPPLIES_TO", "weight": 0.78 },
+  { "from": "inovance", "to": "estun", "label": "伺服系统协同", "relation": "ENABLES", "weight": 0.67 },
+  { "from": "estun", "to": "byd", "label": "工业自动化应用", "relation": "SUPPLIES_TO", "weight": 0.62 },
+  { "from": "jaka", "to": "byd", "label": "协作机器人导入", "relation": "SUPPLIES_TO", "weight": 0.54 },
+  { "from": "geekplus", "to": "jdlog", "label": "AMR仓储方案", "relation": "SUPPLIES_TO", "weight": 0.84 },
+  { "from": "hairobotics", "to": "jdlog", "label": "箱式仓储方案", "relation": "SUPPLIES_TO", "weight": 0.71 },
+  { "from": "unitree", "to": "agibot", "label": "产业链协同", "relation": "COMPETES_WITH", "weight": 0.5 }
+]

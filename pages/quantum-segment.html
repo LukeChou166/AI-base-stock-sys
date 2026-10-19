@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>量子计算环节详情</title>
+    <link rel="stylesheet" href="../assets/css/styles.css" />
+    <script src="https://cdn.jsdelivr.net/npm/chart.js" defer></script>
+    <script src="../assets/js/quantum-segment.js" defer></script>
+  </head>
+  <body>
+    <header class="topbar">
+      <h1 id="segmentTitle">量子计算环节详情</h1>
+      <p id="segmentDesc">查看该环节主体列表与技术信息</p>
+      <p><a class="topbar-link" href="./quantum.html">返回量子计算图谱</a></p>
+    </header>
+    <main class="layout single-col">
+      <section class="panel">
+        <h2>环节深度解读</h2>
+        <div id="segmentNarrative" class="details"></div>
+        <div id="segmentFlowGraphic" class="flow-graphic"></div>
+        <div class="chart-grid-3">
+          <div class="chart-wrap"><canvas id="robotTrendChart"></canvas></div>
+          <div class="chart-wrap"><canvas id="robotStructureChart"></canvas></div>
+          <div class="chart-wrap"><canvas id="robotMaturityChart"></canvas></div>
+        </div>
+
+        <h2>主体实时行情</h2>
+        <div id="quantumQuote" class="details empty">点击下方主体卡片后展示实时股价（若支持）。</div>
+        <h2>交易打分与节奏</h2>
+        <div id="quantumSignal" class="details empty">点击下方主体卡片后展示交易打分、领先/滞后与催化要点。</div>
+        <h2>主体深度信息</h2>
+        <div id="quantumInsights" class="details empty">
+          点击下方主体卡片，查看创始团队、成立时间、营收、技术路线与市场潜力分析
+        </div>
+        <h2>主体对比（最多3家）</h2>
+        <div id="quantumCompare" class="details empty">
+          勾选主体卡片左上角“加入对比”以生成横向对比
+        </div>
+        <h2>主体详情</h2>
+        <div id="segmentCompanies" class="company-grid"></div>
+      </section>
+    </main>
+  </body>
+</html>

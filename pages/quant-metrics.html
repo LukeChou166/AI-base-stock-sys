@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>量化指标 · A股年初至今涨跌榜</title>
+    <link rel="stylesheet" href="../assets/css/styles.css" />
+    <script src="../assets/js/quant-metrics.js" defer></script>
+  </head>
+  <body>
+    <header class="topbar">
+      <h1>量化指标</h1>
+      <p>A 股市场 · 年初至今涨幅与跌幅排行（沪深主板 / 创业板 / 科创板）</p>
+      <p><a class="topbar-link" href="./home.html">返回主页</a></p>
+    </header>
+
+    <main class="home-layout">
+      <section class="panel">
+        <div class="quote-head">
+          <h2>筛选</h2>
+          <button id="refreshBtn" class="btn" type="button">刷新数据</button>
+        </div>
+        <div class="quant-toolbar">
+          <label class="quant-control">
+            <span>每榜条数</span>
+            <select id="limitSelect">
+              <option value="20">20</option>
+              <option value="30" selected>30</option>
+              <option value="50">50</option>
+            </select>
+          </label>
+          <label class="check-line quant-control">
+            <input type="checkbox" id="excludeSt" checked />
+            排除 ST / *ST
+          </label>
+          <label class="check-line quant-control">
+            <input type="checkbox" id="excludeSuspended" checked />
+            排除停牌（无现价）
+          </label>
+        </div>
+        <p class="home-desc quant-source-desc">
+          数据来源：
+          <a href="https://quote.eastmoney.com/center/gridlist.html#hs_a_board" target="_blank" rel="noreferrer">东方财富 · 沪深京 A 股行情</a>
+          ·
+          <a href="https://data.eastmoney.com/stock/tradedetail.html" target="_blank" rel="noreferrer">东方财富 · 行情数据</a>
+          ·
+          <a href="https://push2.eastmoney.com/api/qt/clist/get" target="_blank" rel="noreferrer">push2 列表接口（本页调用）</a>
+        </p>
+        <div id="quantStatus" class="source-status">数据源：加载中...</div>
+      </section>
+
+      <div class="quant-dual-grid">
+        <section class="panel">
+          <h2>年初至今涨幅榜</h2>
+          <p class="home-desc">按年初至今涨跌幅（f25）降序；新股上市首年波动较大，请结合基本面判断。</p>
+          <div class="pboc-table-wrap">
+            <table class="pboc-table quant-table">
+              <thead>
+                <tr>
+                  <th>#</th>
+                  <th>代码</th>
+                  <th>名称</th>
+                  <th>现价</th>
+                  <th>今日涨跌</th>
+                  <th>年初至今</th>
+                  <th>成交额</th>
+                </tr>
+              </thead>
+              <tbody id="gainersBody">
+                <tr><td colspan="7" class="quant-empty">加载中…</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="panel">
+          <h2>年初至今跌幅榜</h2>
+          <p class="home-desc">按年初至今涨跌幅升序；含退市整理、长期停牌等特殊情形。</p>
+          <div class="pboc-table-wrap">
+            <table class="pboc-table quant-table">
+              <thead>
+                <tr>
+                  <th>#</th>
+                  <th>代码</th>
+                  <th>名称</th>
+                  <th>现价</th>
+                  <th>今日涨跌</th>
+                  <th>年初至今</th>
+                  <th>成交额</th>
+                </tr>
+              </thead>
+              <tbody id="losersBody">
+                <tr><td colspan="7" class="quant-empty">加载中…</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+    </main>
+  </body>
+</html>

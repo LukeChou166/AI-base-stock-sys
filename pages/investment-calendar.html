@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>投资日历</title>
+    <link rel="stylesheet" href="../assets/css/styles.css" />
+    <script src="../assets/js/investment-calendar.js" defer></script>
+  </head>
+  <body>
+    <header class="topbar">
+      <h1>投资日历与每日事件检测</h1>
+      <p>按日期与公司筛选财报、发布会、业绩会等关键事件</p>
+      <p><a class="topbar-link" href="./home.html">返回主页</a></p>
+    </header>
+
+    <main class="layout single-col">
+      <section class="panel">
+        <div class="quote-head">
+          <h2>筛选条件</h2>
+          <div id="calendarStatus" class="source-status">加载中...</div>
+        </div>
+        <div class="calendar-filters">
+          <select id="dateRange">
+            <option value="today">今天</option>
+            <option value="7d" selected>未来7天</option>
+            <option value="month">本月</option>
+            <option value="all">全部</option>
+          </select>
+          <select id="companyFilter">
+            <option value="all">全部公司</option>
+          </select>
+          <select id="eventTypeFilter">
+            <option value="all">全部事件类型</option>
+            <option value="财报">财报</option>
+            <option value="发布会">发布会</option>
+            <option value="业绩会">业绩会</option>
+            <option value="公告">公告</option>
+            <option value="其他">其他</option>
+          </select>
+        </div>
+      </section>
+
+      <section class="panel">
+        <h2>事件列表</h2>
+        <div id="calendarBoard" class="calendar-board"></div>
+      </section>
+
+      <section class="panel">
+        <h2>当日事件详情</h2>
+        <div id="calendarDetail" class="details empty">点击上方事件卡片查看详情。</div>
+      </section>
+    </main>
+  </body>
+</html>

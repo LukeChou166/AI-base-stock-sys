@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>编辑每日复盘</title>
+    <link rel="stylesheet" href="../assets/css/styles.css" />
+    <script src="../assets/js/review-editor.js" defer></script>
+  </head>
+  <body>
+    <header class="topbar">
+      <h1>编辑每日复盘（无后端版）</h1>
+      <p>数据保存在浏览器 localStorage</p>
+      <p><a class="topbar-link" href="./review.html">返回复盘总览</a></p>
+    </header>
+    <main class="layout single-col">
+      <section class="panel">
+        <h2>复盘内容</h2>
+        <div class="review-form">
+          <label>日期：<input id="date" type="date" /></label>
+          <label>市场概览：<textarea id="marketSummary"></textarea></label>
+          <label>策略收益与归因：<textarea id="strategyPnl"></textarea></label>
+          <label>持仓变化：<textarea id="positions"></textarea></label>
+          <label>做错了什么：<textarea id="mistakes"></textarea></label>
+          <label>明日改进：<textarea id="improvements"></textarea></label>
+          <label>AI 草稿：<textarea id="aiDraft"></textarea></label>
+          <label>最终定稿：<textarea id="finalText"></textarea></label>
+          <label>标签（逗号分隔）：<input id="tags" type="text" /></label>
+          <label>自评分（1-10）：<input id="score" type="number" min="1" max="10" /></label>
+        </div>
+        <div class="review-actions">
+          <button id="fillAiDraftBtn" class="btn">生成 AI 草稿模板</button>
+          <button id="saveBtn" class="btn">保存复盘</button>
+          <button id="exportBtn" class="btn">导出当前为 MD</button>
+        </div>
+        <div id="editorStatus" class="source-status"></div>
+      </section>
+    </main>
+  </body>
+</html>

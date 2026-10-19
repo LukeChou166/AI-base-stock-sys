@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>核聚变环节详情</title>
+    <link rel="stylesheet" href="../assets/css/styles.css" />
+    <script src="https://cdn.jsdelivr.net/npm/chart.js" defer></script>
+    <script src="../assets/js/fusion-segment.js" defer></script>
+  </head>
+  <body>
+    <header class="topbar">
+      <h1 id="segmentTitle">核聚变环节详情</h1>
+      <p id="segmentDesc">查看该环节主体列表与技术信息</p>
+      <p><a class="topbar-link" href="./fusion.html">返回核聚变图谱</a></p>
+    </header>
+    <main class="layout single-col">
+      <section class="panel">
+        <h2>环节深度解读</h2>
+        <div id="segmentNarrative" class="details"></div>
+        <div id="segmentFlowGraphic" class="flow-graphic"></div>
+        <div class="chart-grid-3">
+          <div class="chart-wrap"><canvas id="robotTrendChart"></canvas></div>
+          <div class="chart-wrap"><canvas id="robotStructureChart"></canvas></div>
+          <div class="chart-wrap"><canvas id="robotMaturityChart"></canvas></div>
+        </div>
+
+        <h2>主体深度信息</h2>
+        <div id="fusionInsights" class="details empty">
+          点击下方主体卡片，查看创始团队、成立时间、营收、技术理论与市场潜力分析
+        </div>
+        <h2>主体对比（最多3家）</h2>
+        <div id="fusionCompare" class="details empty">
+          勾选主体卡片左上角“加入对比”以生成横向对比
+        </div>
+        <h2>主体详情</h2>
+        <div id="segmentCompanies" class="company-grid"></div>
+      </section>
+    </main>
+  </body>
+</html>

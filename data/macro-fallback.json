@@ -1,0 +1,7 @@
+{
+  "asOf": "2026-04-24",
+  "goldUsdPerOz": 2338.4,
+  "usDebtTrillion": 35.1,
+  "us10yYieldPct": 4.28,
+  "note": "离线兜底快照数据（用于接口不可达时展示）"
+}

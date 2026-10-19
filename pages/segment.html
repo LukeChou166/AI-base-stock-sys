@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>环节详情 - 芯片产业链图谱</title>
+    <link rel="stylesheet" href="../assets/css/styles.css" />
+    <script src="https://cdn.jsdelivr.net/npm/chart.js" defer></script>
+    <script src="../assets/js/segment.js" defer></script>
+  </head>
+  <body>
+    <header class="topbar">
+      <h1 id="segmentTitle">环节详情</h1>
+      <p id="segmentDesc">查看该环节相关公司与交易代码</p>
+    </header>
+
+    <main class="layout single-col">
+      <section class="panel">
+        <div class="segment-actions">
+          <a class="flow-link" href="./index.html">返回总览图谱</a>
+        </div>
+        <h2>环节说明</h2>
+        <div id="segmentIntro" class="segment-intro details"></div>
+        <h2>公司股价</h2>
+        <div id="companyQuote" class="details empty">
+          点击下方具体公司卡片，查看最新股价与涨跌幅
+        </div>
+        <h2>公司经营结构</h2>
+        <div id="companyProfile" class="details empty">
+          点击公司后显示营收成分、利润成分、业务亮点与风险提示
+        </div>
+        <h2>近三年财务数据</h2>
+        <div id="financialHistory" class="details empty">
+          点击公司后显示最近三年营收/净利润，并可按年份查看
+        </div>
+        <div class="chart-wrap">
+          <canvas id="financialTrendChart"></canvas>
+        </div>
+        <h2>相关公司</h2>
+        <div id="segmentCompanies" class="company-grid"></div>
+      </section>
+    </main>
+  </body>
+</html>
