@@ -37,6 +37,42 @@
         <div id="macroStatus" class="source-status">数据源：加载中...</div>
       </section>
 
+      <section class="panel">
+        <div class="quote-head">
+          <h2>实时行情（自选监控池）</h2>
+          <button id="refreshQuotesBtn" class="btn quote-refresh-btn" type="button">刷新行情</button>
+        </div>
+        <p class="home-desc">
+          优先由 Python 后端实时抓取（腾讯行情为主，东方财富兜底）；后端未启动时页面直连腾讯行情。支持 A 股 / 港股 / 美股 / 主要指数。
+        </p>
+        <p class="home-desc quote-source-desc">
+          <label class="check-line quote-auto-line">
+            <input type="checkbox" id="quoteAutoRefresh" checked />
+            每 30 秒自动刷新
+          </label>
+          接口：<span class="quote-inline-code">/api/quotes</span>（可选参数 <span class="quote-inline-code">?codes=600584.SH,usAAPL</span>）
+        </p>
+        <div class="pboc-table-wrap">
+          <table class="pboc-table quote-table">
+            <thead>
+              <tr>
+                <th>代码</th>
+                <th>名称</th>
+                <th>现价</th>
+                <th>涨跌</th>
+                <th>涨跌幅</th>
+                <th>成交额</th>
+                <th>行情时间</th>
+              </tr>
+            </thead>
+            <tbody id="quoteBoardBody">
+              <tr><td colspan="7" class="quant-empty">加载中…</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div id="quoteStatus" class="source-status">数据源：加载中...</div>
+      </section>
+
       <div id="macroDualRow" style="display:flex;flex-wrap:nowrap;gap:16px;align-items:flex-start;overflow-x:auto;">
         <section class="panel" style="flex:0 0 calc(50% - 8px);min-width:520px;">
           <h2>10Y美债收益率（实时源）</h2>

@@ -20,33 +20,39 @@
 - 在环节页点击公司卡片可查看营收成分、利润成分、业务亮点与风险
 - 数据与关系从 `data/*.json` 加载，便于后续替换为 API/Neo4j
 - A 股量化指标：年初至今涨幅榜 / 跌幅榜（`pages/quant-metrics.html`，东方财富实时行情）
+- 实时行情：主页「实时行情（自选监控池）」面板，由 Python 后端抓取 A 股 / 港股 / 美股 / 主要指数（腾讯行情为主，东方财富、新浪兜底）
 
 ## 使用方式
 
-1. 建议用静态服务器启动（浏览器会限制 `file://` 读取 JSON）：
-   - `python3 -m http.server 8000`（在项目**根目录**执行）
-2. 浏览器打开 `http://localhost:8000/`（自动跳转主页）或 `http://localhost:8000/pages/home.html`。
-3. 在主页查看宏观指标（黄金、美债规模、10Y收益率）。
-4. 从主页按入口分区进入子页面：
+1. 启动服务（直接用 `file://` 打开也有行情，启动服务只是为了让数据更完整，二选一）：
+   - 需要东方财富 / 新浪兜底（推荐）：`python3 backend/data/quote_server.py --port 8000`（在**项目根目录**执行，静态服务 + 行情 API）
+   - 只要静态预览：`python3 -m http.server 8000`
+2. 浏览器打开 `http://localhost:8000/`（自动跳转主页）或 `http://localhost:8000/pages/home.html`；也可直接双击 `pages/home.html`（此时行情走页面直连）。
+3. 在主页查看「实时行情（自选监控池）」面板：默认每 30 秒自动刷新，也可点右上角「刷新行情」手动刷新。
+4. 在主页查看宏观指标（黄金、美债规模、10Y收益率）。
+5. 从主页按入口分区进入子页面：
    - **子页面入口**：产业链图谱、`pages/csrc-history.html`、`pages/investment-calendar.html`
    - **复盘入口**：`pages/review.html`（每日复盘系统）
    - **量化指标入口**：`pages/quant-metrics.html`（A 股年初至今涨跌榜）
-5. 左侧选择环节、龙头过滤与事件场景。
-6. 点击图中节点查看公司详情与交易标签，右侧查看因子分数与候选标的。
+6. 左侧选择环节、龙头过滤与事件场景。
+7. 点击图中节点查看公司详情与交易标签，右侧查看因子分数与候选标的。
 
 ## 项目执行步骤（Step-by-step）
 
 1. 准备环境
-   - 确认本机已安装 Python3（用于快速启动静态服务）。
+   - 确认本机已安装 Python3（用于启动服务与行情抓取，无需第三方依赖）。
    - 进入项目根目录：`Ai-base-stock-sys`。
 
 2. 启动项目
-   - 在项目根目录执行：`python3 -m http.server 8000`
+   - 在项目根目录执行：`python3 backend/data/quote_server.py --port 8000`
+     - 该命令同时提供静态页面与 `/api/quotes` 行情接口。
+     - 若只需静态预览，可改用 `python3 -m http.server 8000`。
    - 终端保持运行，不要关闭该进程。
 
 3. 打开主页
    - 浏览器访问：`http://localhost:8000/pages/home.html`
-   - 检查主页是否显示宏观看板和各产业图谱入口。
+   - 检查主页是否显示宏观看板、实时行情看板与各产业图谱入口。
+   - 实时行情状态栏应显示「数据源：腾讯行情（Python 后端 /api/quotes）」；若用纯静态服务启动，则显示本地快照来源。
 
 4. 进入各产业图谱
    - 芯片图谱：`http://localhost:8000/pages/index.html`
@@ -62,14 +68,21 @@
      - 图表（趋势/结构/成熟度）
      - 支持代码时的实时股价
 
-6. 数据修改与刷新
+6. 验证实时行情接口
+   - 浏览器访问：`http://localhost:8000/api/quotes`
+   - 指定代码：`http://localhost:8000/api/quotes?codes=600584.SH,0700.HK,usAAPL`
+   - 直接在终端刷新快照：`python3 backend/data/realtime_quote.py`
+
+7. 数据修改与刷新
    - 修改 `data/*.json` 后直接刷新浏览器即可生效。
+   - 自选监控池改动 `data/realtime-watchlist.json` 后，无需重启服务，接口下一次请求即生效。
    - 若页面报错，优先检查 JSON 格式（逗号、引号、括号配对）。
 
-7. 常见问题排查
+8. 常见问题排查
    - 页面空白或数据未加载：确认不是用 `file://` 直接打开。
    - 图谱不显示：检查网络是否可访问 `vis-network` CDN。
    - 股价无返回：可能是第三方接口限流或区域网络问题，稍后重试。
+   - 实时行情显示「本地快照」：说明 `/api/quotes` 不可达，用 `quote_server.py` 启动即可恢复实时数据。
 
 ## 文件结构
 
@@ -82,13 +95,20 @@ Ai-base-stock-sys/
 │   ├── css/styles.css      # 全局样式
 │   └── js/*.js             # 页面逻辑脚本
 ├── data/                   # JSON 数据与离线快照
+├── backend/data/           # Python 实时行情（抓取 + 本地服务 + 定时脚本）
 ├── scripts/                # Node 定时更新脚本
 └── .agents/skills/         # Agent 技能
 ```
 
+### 后端（`backend/data/`，Python 标准库）
+
+- `realtime_quote.py`：行情抓取与快照生成（腾讯主源 + 东方财富、新浪兜底，支持 A 股 / 港股 / 美股 / 指数）
+- `quote_server.py`：本地服务，静态页面 + `/api/quotes`、`/api/watchlist`、`/api/health`
+- `run_quote_update.sh`：快照更新脚本（供本机 cron 调用）
+
 ### 页面（`pages/`）
 
-- `home.html`：量化研究主页（宏观看板 + 各模块入口）
+- `home.html`：量化研究主页（宏观看板 + 实时行情看板 + 各模块入口）
 - `index.html`：可交易版芯片产业链图谱
 - `segment.html`：芯片环节详情（说明、公司、股价、财务）
 - `robot.html` / `robot-segment.html`：机器人产业链图谱与环节页
@@ -102,7 +122,7 @@ Ai-base-stock-sys/
 
 ### 脚本（`assets/js/`）
 
-- `home.js`：主页宏观指标（FRED + 本地兜底）
+- `home.js`：主页宏观指标（FRED + 本地兜底）与实时行情看板（`/api/quotes` + 本地快照兜底）
 - `app.js`：芯片图谱渲染、因子计算、数据加载
 - `segment.js`：芯片环节页（股价、公司画像、财务图表）
 - `robot.js` / `robot-segment.js`：机器人图谱与环节页
@@ -119,11 +139,126 @@ Ai-base-stock-sys/
 - `csrc-chairs.json`：证监会主席沿革
 - `macro-fallback.json`、`pboc-gold-monthly.json`、`quant-metrics-fallback.json`：离线兜底 / 示例序列
 - `calendar_companies.json`、`investment-calendar.json`、`investment-calendar-log.json`：投资日历
+- `realtime-watchlist.json`：实时行情自选监控池（可自行增删标的）
+- `realtime-quotes.json`：实时行情快照（后端 API 不可用时的前端兜底）
 
 ### 其他
 
 - `CLAUDE.md`：AI 协作者全局规则
 - `scripts/calendar_update.js`、`scripts/run_calendar_update.sh`：投资日历定时更新
+- `backend/data/realtime_quote.py`、`backend/data/quote_server.py`、`backend/data/run_quote_update.sh`：实时行情后端
+
+---
+
+## 实时行情模块（Python 后端）
+
+主页「实时行情（自选监控池）」按以下顺序取数，任意一级成功即停止（`assets/js/home.js`）：
+
+1. `GET /api/quotes`：Python 后端实时抓取，腾讯行情为主源，东方财富 / 新浪兜底（数据最全）。
+2. 腾讯行情页面直连（`<script>` JSONP）：后端未启动或直接用 `file://` 打开时走这一级，仍为实时数据。
+3. `data/realtime-quotes.json`：离线兜底快照。
+
+自选池同理按 `/api/watchlist` → `data/realtime-watchlist.json` → 前端内置默认池 逐级兜底。
+
+### 启动方式
+
+```bash
+# 静态服务 + 行情 API（推荐）
+python3 backend/data/quote_server.py --port 8000
+
+# 只生成快照（不启服务），用于 cron
+python3 backend/data/realtime_quote.py
+```
+
+### 接口
+
+| 接口 | 说明 |
+|------|------|
+| `GET /api/quotes` | 返回自选池行情；可选 `codes=600584.SH,usAAPL` 临时指定，`refresh=1` 跳过缓存 |
+| `GET /api/watchlist` | 返回当前自选监控池 |
+| `GET /api/health` | 健康检查 |
+
+返回结构（`ensure_ascii=False`，便于直接查看）：
+
+```json
+{
+  "asOf": "2026-10-19 17:32:36",
+  "elapsedMs": 246,
+  "source": "tencent",
+  "count": 13,
+  "requested": 13,
+  "quotes": [
+    {
+      "code": "600584.SH", "symbol": "sh600584", "name": "长电科技",
+      "market": "CN", "currency": "CNY", "isIndex": false,
+      "price": 56.34, "prevClose": 56.96, "open": 55.68,
+      "high": 57.21, "low": 54.23, "change": -0.62, "changePct": -1.0885,
+      "volume": 56627200, "amount": 3149300000, "turnoverRate": 3.16,
+      "circulatingMarketCap": 1008.16, "totalMarketCap": 1008.16,
+      "volumeRatio": 1.11, "quoteTime": "2026-10-19 16:14:48", "source": "tencent"
+    }
+  ]
+}
+```
+
+### 数据来源与兜底
+
+1. 主源：腾讯行情 `https://qt.gtimg.cn/q=<symbol>`（`~` 分隔，GBK 编码，支持批量）
+2. 备源 1：东方财富 `https://push2.eastmoney.com/api/qt/stock/get`（主源取不到的代码才走，并发执行）
+3. 备源 2：新浪行情 `https://hq.sinajs.cn/list=<symbol>`（GBK 编码，A 股 / 港股 / 美股 / 指数）
+4. 前端兜底：`/api/quotes` 不可达时读取 `data/realtime-quotes.json` 离线快照
+
+后一级只处理前一级没取到的代码，全部失败则该代码不出现在返回列表中（不会抛错）。
+
+单位口径（已在后端统一）：
+
+- 价格类字段：元 / 港元 / 美元
+- `changePct`、`turnoverRate`：百分比（如 `3.16` 表示 3.16%）
+- `volume`：股（A 股原始单位为「手」，已 ×100 换算）
+- `amount`：元（A 股原始单位为「万元」，已 ×1e4 换算）
+- `circulatingMarketCap` / `totalMarketCap`：亿
+- 指数（`isIndex: true`）的成交量、换手率、量比、市值口径不统一，统一返回 `null`
+- 成交额仅 A 股指数提供（已换算为元），港股 / 美股指数返回 `null`（第三方返回值口径不可信）
+
+### 支持的代码写法
+
+| 输入 | 归一化结果 |
+|------|-----------|
+| `600584.SH` / `600584` | `sh600584` |
+| `002371.SZ` / `002371` | `sz002371` |
+| `830799.BJ` | `bj830799` |
+| `0700.HK` / `0700` | `hk00700` |
+| `AAPL` / `AAPL.O` / `usAAPL` | `usAAPL` |
+| `sh000001` / `sz399006` / `hkHSI` / `usIXIC` | 原样（指数） |
+
+### 定时刷新快照（本机 cron）
+
+```bash
+# 每个交易日 09:00、11:30、15:30 各刷新一次
+0 9,11,15 * * 1-5 cd /Users/zhouli/Documents/work_space/Ai-base-stock-sys && /bin/bash backend/data/run_quote_update.sh >> data/quote-cron.log 2>&1
+```
+
+也可直接常驻轮询（每 60 秒刷新一次快照）：
+
+```bash
+python3 backend/data/realtime_quote.py --loop --interval 60
+```
+
+### 修改自选池
+
+编辑 `data/realtime-watchlist.json` 的 `items`，支持字段 `id` / `name` / `ticker` / `market` / `group`，其中：
+
+- `ticker` 必填，支持上表中的任意写法
+- `market` 用于纯数字/字母代码的兜底判定（`CN` / `HK` / `US`）
+- `group` 仅用于分组标注，前端暂不展示
+
+### 其他说明
+
+- 行情数据来自第三方公共接口，仅用于研究展示，请勿用于实盘交易决策
+- 生产环境建议替换为持牌数据源或自建行情采集服务
+- 后端接口内置 5 秒缓存，避免页面反复刷新把请求打爆（`?refresh=1` 可强制刷新）
+
+## 各模块说明
 
 ### 每日复盘系统（无后端版）
 
@@ -218,6 +353,10 @@ Ai-base-stock-sys/
 - 若接口不可用，页面会提示“股价接口暂不可用”
 - 生产环境建议替换为自建后端行情服务或持牌数据源 API
 
+补充：主页实时行情已改由自建 Python 后端提供（见「实时行情模块（Python 后端）」），
+同样以腾讯行情为主源、东方财富为备源，并额外处理了单位与缓存；
+环节页后续也可改为调用 `/api/quotes`，以复用同一套后端逻辑。
+
 ## 公司经营结构数据来源（关键）
 
 当前页面中的“营收成分 / 利润成分 / 业务亮点 / 风险提示”来自本地维护数据文件：
@@ -262,6 +401,22 @@ Ai-base-stock-sys/
 - 接入策略引擎，输出图谱因子分数与选股池
 
 ## 版本变更记录
+
+### v2026.10.19-1
+
+- 新增「实时行情」Python 后端（`backend/data/`，仅标准库）：
+  - `realtime_quote.py`：行情抓取与快照生成（腾讯行情主源 + 东方财富兜底，支持 A 股 / 港股 / 美股 / 指数，单位已统一）
+  - `quote_server.py`：本地服务 = 静态页面 + `/api/quotes`、`/api/watchlist`、`/api/health`（内置 5 秒缓存）
+  - `run_quote_update.sh`：快照更新脚本（供本机 cron 调用）
+- 新增数据文件：
+  - `data/realtime-watchlist.json`（自选监控池）
+  - `data/realtime-quotes.json`（实时行情快照，前端兜底）
+- 主页 `pages/home.html` 新增「实时行情（自选监控池）」面板：
+  - 展示代码 / 名称 / 现价 / 涨跌 / 涨跌幅 / 成交额 / 行情时间
+  - 支持手动刷新与每 30 秒自动刷新；`/api/quotes` 不可达时自动降级为本地快照
+  - URL 可带 `?codes=600584.SH,usAAPL` 临时查看指定标的
+- 改动文件：`pages/home.html`、`assets/js/home.js`、`assets/css/styles.css`
+- 使用入口：`python3 backend/data/quote_server.py --port 8000` 后访问 `http://localhost:8000/pages/home.html`
 
 ### v2026.05.17-2
 

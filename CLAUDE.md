@@ -40,17 +40,19 @@
 | `assets/css/` | 全局样式（`styles.css`） |
 | `assets/js/` | 页面逻辑脚本 |
 | `data/` | JSON 数据与离线快照 |
+| `backend/data/` | Python 实时行情（抓取脚本、本地服务、cron 脚本，仅标准库） |
 | `scripts/` | Node 定时任务（如投资日历更新） |
 
 - 新增页面放 `pages/`，对应脚本放 `assets/js/`。
 - 脚本内请求数据使用相对路径 `../data/xxx.json`（相对当前打开的 HTML 所在 `pages/`）。
+- 需要服务端能力的模块（如实时行情）放 `backend/data/`，Python 仅使用标准库，避免引入依赖。
 - 根目录 `index.html` 仅作跳转入口，业务页从 `pages/home.html` 进入。
 
 ## 3. 其他全局约定
 
 - **范围控制**：只改与任务相关的文件，不做无关重构。
 - **静态项目**：默认无后端；新能力优先纯前端 + `data/*.json`，需服务端时再单独说明。
-- **本地预览**：在项目根目录执行 `python3 -m http.server 8000`；访问 `http://localhost:8000/pages/home.html` 或根路径 `/`。不要用 `file://` 打开含 JSON 请求的页面。
+- **本地预览**：在项目根目录执行 `python3 backend/data/quote_server.py --port 8000`（静态页面 + 行情 API）；纯静态预览可用 `python3 -m http.server 8000`。访问 `http://localhost:8000/pages/home.html` 或根路径 `/`。不要用 `file://` 打开含 JSON 请求的页面。
 - **敏感信息**：勿将密钥、Token、私有 URL 写入仓库或 README。
 - **Git**：仅在用户明确要求时执行 `git commit` / `push`。
 

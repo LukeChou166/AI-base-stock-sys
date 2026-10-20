@@ -751,6 +751,41 @@ select {
   }
 }
 
+/* 实时行情看板（主页） */
+.quote-refresh-btn {
+  width: auto;
+  margin-top: 0;
+  padding: 6px 14px;
+  font-size: 13px;
+}
+
+.quote-source-desc {
+  margin: 6px 0 0;
+}
+
+.quote-auto-line {
+  display: inline-flex;
+  margin-top: 0;
+}
+
+.quote-inline-code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  background: #f1f5f9;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 1px 5px;
+  font-size: 12px;
+}
+
+.quote-table a {
+  color: #1d4ed8;
+  text-decoration: none;
+}
+
+.quote-table a:hover {
+  text-decoration: underline;
+}
+
 .csrc-timeline {
   margin-top: 10px;
   border: 1px solid var(--border);
