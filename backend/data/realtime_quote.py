@@ -622,6 +622,7 @@ def load_watchlist(path: str = WATCHLIST_FILE) -> List[Dict[str, Any]]:
 
     items = data.get("items") if isinstance(data, dict) else data
     if not isinstance(items, list) or not items:
+        logger.info("load_watchlist items length :%d ", len(items))
         return list(DEFAULT_WATCHLIST)
 
     cleaned: List[Dict[str, Any]] = []
@@ -631,6 +632,7 @@ def load_watchlist(path: str = WATCHLIST_FILE) -> List[Dict[str, Any]]:
             continue
         if isinstance(item, dict) and item.get("ticker"):
             cleaned.append(item)
+    logger.info("load_watchlist items length :%d ", len(items))
     return cleaned or list(DEFAULT_WATCHLIST)
 
 

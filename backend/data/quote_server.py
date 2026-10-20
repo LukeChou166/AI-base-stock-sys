@@ -112,6 +112,7 @@ class QuoteRequestHandler(SimpleHTTPRequestHandler):
         try:
             if route == "/api/quotes":
                 self._api_quotes(query)
+                logger.info("服务已启动：/api/quotes query :%s ", query)
                 return
             if route == "/api/watchlist":
                 self._api_watchlist()
