@@ -3,25 +3,115 @@ const debtValueEl = document.getElementById("debtValue");
 const yieldValueEl = document.getElementById("yieldValue");
 const macroStatusEl = document.getElementById("macroStatus");
 
+const GOLD_JSONP_TIMEOUT_MS = 8000;
+
+// FRED 官方 CSV 接口不带 CORS 头，浏览器直连会被拦截（net::ERR_FAILED），
+// 改走公共 CORS 代理，多级容错（代理本身不可用时降级到本地快照）
+const FRED_CSV_URL = "https://fred.stlouisfed.org/graph/fredgraph.csv";
+const FRED_PROXY_BUILDERS = [
+  (url) => `https://api.allorigins.win/raw?url=${encodeURIComponent(url)}`,
+  (url) => `https://corsproxy.io/?url=${encodeURIComponent(url)}`,
+];
+
 async function fetchFredLatest(seriesId) {
-  const url = `https://fred.stlouisfed.org/graph/fredgraph.csv?id=${encodeURIComponent(seriesId)}`;
-  const controller = new AbortController();
-  const timer = setTimeout(() => controller.abort(), 8000);
-  const response = await fetch(url, { signal: controller.signal }).finally(() => clearTimeout(timer));
-  if (!response.ok) {
-    throw new Error(`Failed to fetch ${seriesId}`);
-  }
-  const csv = await response.text();
-  const lines = csv.trim().split("\n").slice(1);
-  for (let i = lines.length - 1; i >= 0; i -= 1) {
-    const parts = lines[i].split(",");
-    if (parts.length < 2) continue;
-    const value = Number(parts[1]);
-    if (Number.isFinite(value)) {
-      return value;
+  const fredUrl = `${FRED_CSV_URL}?id=${encodeURIComponent(seriesId)}`;
+  let lastError = new Error(`Failed to fetch ${seriesId}`);
+  for (const buildProxyUrl of FRED_PROXY_BUILDERS) {
+    try {
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), 8000);
+      const response = await fetch(buildProxyUrl(fredUrl), { signal: controller.signal }).finally(() =>
+        clearTimeout(timer)
+      );
+      if (!response.ok) {
+        throw new Error(`proxy responded ${response.status}`);
+      }
+      const csv = await response.text();
+      const lines = csv.trim().split("\n").slice(1);
+      for (let i = lines.length - 1; i >= 0; i -= 1) {
+        const parts = lines[i].split(",");
+        if (parts.length < 2) continue;
+        const value = Number(parts[1]);
+        if (Number.isFinite(value)) {
+          return value;
+        }
+      }
+      throw new Error(`No valid value for ${seriesId}`);
+    } catch (error) {
+      lastError = error;
     }
   }
-  throw new Error(`No valid value for ${seriesId}`);
+  throw lastError;
+}
+
+// 黄金实时价优先走本地后端 /api/gold（服务端代理新浪 hq.sinajs.cn，
+// 该接口必须带 finance.sina.com.cn 的 Referer，浏览器 JSONP 无法伪造该头）；
+// 后端未启动时降级为腾讯行情 COMEX 黄金（hf_GC）JSONP，最后用本地快照兜底
+async function fetchGoldFromSinaApi() {
+  const response = await fetch("/api/gold", { cache: "no-store" });
+  if (!response.ok) {
+    throw new Error(`gold api ${response.status}`);
+  }
+  const data = await response.json();
+  const price = toFiniteNumber(data.price);
+  if (price === null || price <= 0) {
+    throw new Error("gold api 数据无效");
+  }
+  const prevSettle = toFiniteNumber(data.prevSettle) || price;
+  return {
+    price,
+    source: "新浪 COMEX 实时（本地代理）",
+  };
+}
+
+function fetchGoldFromTencent() {
+  return new Promise((resolve, reject) => {
+    const script = document.createElement("script");
+    let settled = false;
+
+    function finish(error) {
+      if (settled) return;
+      settled = true;
+      clearTimeout(timer);
+      script.onload = null;
+      script.onerror = null;
+      if (script.parentNode) script.parentNode.removeChild(script);
+      if (error) {
+        reject(error);
+        return;
+      }
+      const payload = window.v_hf_GC;
+      if (!payload) {
+        reject(new Error("黄金行情数据缺失"));
+        return;
+      }
+      const fields = payload.split("~");
+      const price = toFiniteNumber(fields[3]);
+      if (price === null || price <= 0) {
+        reject(new Error("黄金行情解析失败"));
+        return;
+      }
+      resolve({
+        price,
+        source: "COMEX 实时（腾讯行情）",
+      });
+    }
+
+    const timer = setTimeout(() => finish(new Error("黄金行情 JSONP 超时")), GOLD_JSONP_TIMEOUT_MS);
+    script.onload = () => finish(null);
+    script.onerror = () => finish(new Error("黄金行情脚本加载失败"));
+    script.src = `https://qt.gtimg.cn/q=hf_GC&_=${Date.now()}`;
+    document.head.appendChild(script);
+  });
+}
+
+async function fetchGoldRealtime() {
+  try {
+    return await fetchGoldFromSinaApi();
+  } catch (apiError) {
+    console.warn("fetchGoldRealtime sina api failed, try tencent jsonp:", apiError);
+  }
+  return fetchGoldFromTencent();
 }
 
 function formatTrillion(valueBillionOrMillion) {
@@ -29,44 +119,83 @@ function formatTrillion(valueBillionOrMillion) {
 }
 
 async function loadMacroData() {
-  try {
-    const [gold, debt, yield10y] = await Promise.all([
-      fetchFredLatest("GOLDAMGBD228NLBM"),
-      fetchFredLatest("GFDEBTN"),
-      fetchFredLatest("DGS10"),
-    ]);
+  const [goldResult, debtResult, yieldResult] = await Promise.allSettled([
+    fetchGoldRealtime(),
+    fetchFredLatest("GFDEBTN"),
+    fetchFredLatest("DGS10"),
+  ]);
 
-    goldValueEl.textContent = gold.toFixed(2);
-    debtValueEl.textContent = formatTrillion(debt);
-    yieldValueEl.textContent = `${yield10y.toFixed(2)}%`;
-    macroStatusEl.textContent =
-      "数据源：黄金/FRED实时；10Y收益率与美债规模同时接入 MacroMicro 页面";
-  } catch (error) {
-    console.warn("loadMacroData failed, use fallback:", error);
-    await loadMacroFallback();
+  const needs = {
+    gold: goldResult.status !== "fulfilled",
+    debt: debtResult.status !== "fulfilled",
+    yield: yieldResult.status !== "fulfilled",
+  };
+
+  if (goldResult.status === "fulfilled") {
+    goldValueEl.textContent = goldResult.value.price.toFixed(2);
   }
+  if (debtResult.status === "fulfilled") {
+    debtValueEl.textContent = formatTrillion(debtResult.value);
+  }
+  if (yieldResult.status === "fulfilled") {
+    yieldValueEl.textContent = `${yieldResult.value.toFixed(2)}%`;
+  }
+
+  if (needs.gold || needs.debt || needs.yield) {
+    console.warn("loadMacroData partial failure, fill missing from snapshot:", {
+      gold: needs.gold && goldResult.reason,
+      debt: needs.debt && debtResult.reason,
+      yield: needs.yield && yieldResult.reason,
+    });
+    await fillMacroFromSnapshot(needs, goldResult);
+    return;
+  }
+
+  macroStatusEl.textContent = `数据源：黄金/${goldResult.value.source}；美债规模与 10Y 收益率/FRED（CORS 代理直连）`;
 }
 
-async function loadMacroFallback() {
+async function fillMacroFromSnapshot(needs, goldResult) {
   try {
     const response = await fetch("../data/macro-fallback.json");
     if (!response.ok) {
       throw new Error("fallback unavailable");
     }
     const data = await response.json();
-    goldValueEl.textContent = Number(data.goldUsdPerOz).toFixed(2);
-    debtValueEl.textContent = Number(data.usDebtTrillion).toFixed(2);
-    yieldValueEl.textContent = `${Number(data.us10yYieldPct).toFixed(2)}%`;
-    macroStatusEl.textContent = `数据源：本地快照 ${data.asOf || ""}（在线数值接口不可达）；10Y与美债规模实时图仍来自 MacroMicro`;
+    if (needs.gold) goldValueEl.textContent = Number(data.goldUsdPerOz).toFixed(2);
+    if (needs.debt) debtValueEl.textContent = Number(data.usDebtTrillion).toFixed(2);
+    if (needs.yield) yieldValueEl.textContent = `${Number(data.us10yYieldPct).toFixed(2)}%`;
+    const missingLabels = [
+      needs.gold && "黄金",
+      needs.debt && "美债规模",
+      needs.yield && "10Y收益率",
+    ]
+      .filter(Boolean)
+      .join(" / ");
+    const goldSource =
+      !needs.gold && goldResult.status === "fulfilled" ? `黄金/${goldResult.value.source}` : "";
+    macroStatusEl.textContent = `数据源：${missingLabels} 使用本地快照 ${data.asOf || ""} 兜底${
+      goldSource ? `，${goldSource} 为实时价` : ""
+    }`;
   } catch (fallbackError) {
-    goldValueEl.textContent = "N/A";
-    debtValueEl.textContent = "N/A";
-    yieldValueEl.textContent = "见下方图表";
-    macroStatusEl.textContent = "数据源：数值接口不可用，请查看下方 MacroMicro 实时图";
+    if (needs.gold) goldValueEl.textContent = "N/A";
+    if (needs.debt) debtValueEl.textContent = "N/A";
+    if (needs.yield) yieldValueEl.textContent = "N/A";
+    macroStatusEl.textContent = "数据源：数值接口不可用，请检查网络";
   }
 }
 
 loadMacroData();
+
+// FRED 图表为 <img> 加载（不受 X-Frame-Options 限制），加时间戳避免浏览器缓存旧图
+document.querySelectorAll("img.macro-chart").forEach((img) => {
+  try {
+    const url = new URL(img.src);
+    url.searchParams.set("_", String(Date.now()));
+    img.src = url.toString();
+  } catch (error) {
+    /* 忽略非法 URL */
+  }
+});
 
 // ---------------------------------------------------------------------------
 // 实时行情：Python 后端 /api/quotes -> 腾讯行情页面直连(JSONP) -> 本地快照兜底

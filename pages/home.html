@@ -5,8 +5,10 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>量化研究主页</title>
     <link rel="stylesheet" href="../assets/css/styles.css" />
+    <link rel="stylesheet" href="/chat-assets/chat.css" />
     <script src="https://cdn.jsdelivr.net/npm/chart.js" defer></script>
     <script src="../assets/js/home.js" defer></script>
+    <script src="/chat-assets/chat.js" defer></script>
   </head>
   <body>
     <header class="topbar">
@@ -16,12 +18,16 @@
 
     <main class="home-layout">
       <section class="panel">
+        <div id="ai-chat-root"></div>
+      </section>
+
+      <section class="panel">
         <h2>宏观指标看板</h2>
         <div class="macro-grid">
           <a class="macro-card macro-link-card" href="./pboc-gold.html">
             <div class="macro-title">黄金价格</div>
             <div id="goldValue" class="macro-value">--</div>
-            <div class="macro-meta">单位：USD/oz（FRED） | 点击查看央行黄金月度示例图（非官方序列）</div>
+            <div class="macro-meta">单位：USD/oz（新浪 COMEX 实时，多级兜底）</div>
           </a>
           <article class="macro-card">
             <div class="macro-title">美债规模</div>
@@ -78,32 +84,40 @@
           <h2>10Y美债收益率（实时源）</h2>
           <p class="home-desc">
             数据来源：
+            <a href="https://fred.stlouisfed.org/series/DGS10" target="_blank" rel="noreferrer">FRED: DGS10</a>
+            ｜
             <a href="https://sc.macromicro.me/charts/75/10-year-bond-yield-us-mid14" target="_blank" rel="noreferrer">
-              MacroMicro 图表页
+              MacroMicro 图表页（禁止 iframe 嵌入，需新窗口打开）
             </a>
           </p>
-          <iframe
-            class="macro-iframe"
-            src="https://sc.macromicro.me/charts/75/10-year-bond-yield-us-mid14"
-            title="10Y US Treasury Yield"
+          <img
+            class="macro-chart"
+            style="width:100%;height:auto;display:block;"
+            src="https://fred.stlouisfed.org/graph/fredgraph.png?id=DGS10"
+            alt="10Y US Treasury Yield"
             loading="lazy"
-          ></iframe>
+            referrerpolicy="no-referrer"
+          />
         </section>
 
         <section class="panel" style="flex:0 0 calc(50% - 8px);min-width:520px;">
           <h2>美债规模（实时源）</h2>
           <p class="home-desc">
             数据来源：
+            <a href="https://fred.stlouisfed.org/series/GFDEBTN" target="_blank" rel="noreferrer">FRED: GFDEBTN</a>
+            ｜
             <a href="https://sc.macromicro.me/series/5554/us-federal-debt-total" target="_blank" rel="noreferrer">
-              MacroMicro 系列页
+              MacroMicro 系列页（禁止 iframe 嵌入，需新窗口打开）
             </a>
           </p>
-          <iframe
-            class="macro-iframe"
-            src="https://sc.macromicro.me/series/5554/us-federal-debt-total"
-            title="US Federal Debt Total"
+          <img
+            class="macro-chart"
+            style="width:100%;height:auto;display:block;"
+            src="https://fred.stlouisfed.org/graph/fredgraph.png?id=GFDEBTN"
+            alt="US Federal Debt Total"
             loading="lazy"
-          ></iframe>
+            referrerpolicy="no-referrer"
+          />
         </section>
       </div>
 
