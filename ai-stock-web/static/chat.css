@@ -1,0 +1,162 @@
+/* AI 聊天组件 — 风格参考通义千问网页版（浅紫色调、圆角胶囊输入框） */
+.ai-chat {
+  --ai-accent: #615cef;
+  --ai-accent-weak: #f1f0fb;
+  --ai-border: #ececf3;
+  --ai-text: #26263a;
+  --ai-sub: #8a8aa3;
+  background: #fff;
+  border: 1px solid var(--ai-border);
+  border-radius: 16px;
+  padding: 16px 18px;
+  margin-bottom: 4px;
+  font-family: -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
+  color: var(--ai-text);
+}
+
+/* 顶栏：标题 + 模型/推理选择 */
+.ai-chat-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+.ai-chat-title {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--ai-accent);
+}
+.ai-chat-badge {
+  font-size: 11px;
+  color: var(--ai-sub);
+  background: var(--ai-accent-weak);
+  border-radius: 999px;
+  padding: 2px 10px;
+}
+.ai-chat-spacer { flex: 1; }
+.ai-chat-select {
+  appearance: none;
+  border: 1px solid var(--ai-border);
+  border-radius: 999px;
+  padding: 5px 26px 5px 14px;
+  font-size: 12px;
+  color: var(--ai-text);
+  background: #fff
+    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'><path d='M1 1l4 4 4-4' stroke='%238a8aa3' stroke-width='1.5' fill='none' stroke-linecap='round'/></svg>")
+    no-repeat right 10px center;
+  cursor: pointer;
+  outline: none;
+  transition: border-color 0.15s;
+}
+.ai-chat-select:hover, .ai-chat-select:focus { border-color: var(--ai-accent); }
+
+/* 消息区 */
+.ai-chat-msgs {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-height: 320px;
+  overflow-y: auto;
+  padding: 4px 2px;
+  margin-bottom: 12px;
+}
+.ai-chat-msgs:empty { display: none; }
+
+.ai-chat-msg { font-size: 13.5px; line-height: 1.7; max-width: 82%; white-space: pre-wrap; word-break: break-word; }
+.ai-chat-msg.user {
+  align-self: flex-end;
+  background: var(--ai-accent-weak);
+  color: var(--ai-text);
+  border-radius: 14px 14px 4px 14px;
+  padding: 9px 14px;
+}
+.ai-chat-msg.assistant { align-self: flex-start; padding: 2px 4px; }
+.ai-chat-msg.error {
+  align-self: center;
+  max-width: 95%;
+  color: #d54941;
+  background: #fdf2f2;
+  border: 1px solid #f7d4d2;
+  border-radius: 10px;
+  padding: 8px 14px;
+  font-size: 12.5px;
+}
+
+/* 思考过程（可折叠） */
+.ai-chat-reasoning { max-width: 82%; align-self: flex-start; }
+.ai-chat-reasoning summary {
+  font-size: 12px;
+  color: var(--ai-sub);
+  cursor: pointer;
+  user-select: none;
+  list-style: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+.ai-chat-reasoning summary::before { content: "✦"; color: var(--ai-accent); }
+.ai-chat-reasoning .ai-chat-reasoning-body {
+  margin-top: 6px;
+  font-size: 12px;
+  color: var(--ai-sub);
+  background: #f8f8fb;
+  border-left: 2px solid var(--ai-border);
+  padding: 8px 12px;
+  border-radius: 0 8px 8px 0;
+  white-space: pre-wrap;
+  max-height: 180px;
+  overflow-y: auto;
+}
+
+/* 输入区：胶囊输入框 + 圆形发送键 */
+.ai-chat-inputbar {
+  display: flex;
+  align-items: flex-end;
+  gap: 10px;
+  border: 1px solid var(--ai-border);
+  border-radius: 24px;
+  padding: 8px 8px 8px 18px;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+.ai-chat-inputbar:focus-within {
+  border-color: var(--ai-accent);
+  box-shadow: 0 0 0 3px rgba(97, 92, 239, 0.08);
+}
+.ai-chat-input {
+  flex: 1;
+  border: none;
+  outline: none;
+  resize: none;
+  font-size: 13.5px;
+  line-height: 1.55;
+  max-height: 120px;
+  font-family: inherit;
+  color: var(--ai-text);
+  background: transparent;
+}
+.ai-chat-input::placeholder { color: var(--ai-sub); }
+.ai-chat-send {
+  flex: 0 0 auto;
+  width: 34px;
+  height: 34px;
+  border: none;
+  border-radius: 50%;
+  background: var(--ai-accent);
+  color: #fff;
+  font-size: 15px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: opacity 0.15s, transform 0.1s;
+}
+.ai-chat-send:hover { opacity: 0.9; }
+.ai-chat-send:active { transform: scale(0.94); }
+.ai-chat-send:disabled { background: #c9c8e8; cursor: not-allowed; }
+
+.ai-chat-hint {
+  margin-top: 8px;
+  font-size: 11px;
+  color: var(--ai-sub);
+  text-align: right;
+}
