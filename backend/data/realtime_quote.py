@@ -368,6 +368,7 @@ def fetch_tencent_quotes(
     result: Dict[str, Dict[str, Any]] = {}
     for chunk in _chunks(symbols, BATCH_SIZE):
         url = TENCENT_QUOTE_URL + urllib.parse.quote(",".join(chunk))
+        logger.info(f"fetch_tencent_quotes url: {url}")
         raw = _http_get(url, timeout=timeout, referer=REFERERS["tencent"], retries=retries)
         if not raw:
             continue

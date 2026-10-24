@@ -5,10 +5,11 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>量化研究主页</title>
     <link rel="stylesheet" href="../assets/css/styles.css" />
-    <link rel="stylesheet" href="/chat-assets/chat.css" />
-    <script src="https://cdn.jsdelivr.net/npm/chart.js" defer></script>
+    <link rel="stylesheet" href="/chat-assets/chat.css?v=3" />
+    <!-- 注意：本页不使用 Chart.js，不要引入外部 CDN。
+         带 defer 的外部脚本若加载卡住（如 cdn.jsdelivr.net 不可达），
+         后面的 defer 脚本会被一直阻塞，导致聊天组件无法初始化 -->
     <script src="../assets/js/home.js" defer></script>
-    <script src="/chat-assets/chat.js" defer></script>
   </head>
   <body>
     <header class="topbar">
@@ -17,9 +18,14 @@
     </header>
 
     <main class="home-layout">
-      <section class="panel">
-        <div id="ai-chat-root"></div>
+      <section class="panel db-chat-panel">
+        <!-- chat.js 会整体替换下面的内容；若长时间停留在“加载中”，说明脚本未执行 -->
+        <div id="ai-chat-root">
+          <div class="db-loading">AI 聊天组件加载中…</div>
+        </div>
       </section>
+      <!-- 聊天组件放在容器之后同步加载，不依赖任何外部 CDN -->
+      <script src="/chat-assets/chat.js?v=3"></script>
 
       <section class="panel">
         <h2>宏观指标看板</h2>

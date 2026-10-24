@@ -13,6 +13,7 @@
 """
 import json
 import logging
+import time
 from pathlib import Path
 
 from fastapi import FastAPI, Request
@@ -78,21 +79,35 @@ async def chat(req: ChatRequest):
     return StreamingResponse(event_stream(), media_type="text/event-stream")
 
 
+class NoCacheStaticFiles(StaticFiles):
+    """聊天组件资源：禁用浏览器缓存。
+
+    否则改完 chat.js / chat.css 后，浏览器可能同时用到“旧 JS + 新 CSS”
+    （类名不匹配），页面会渲染成一堆没有样式的裸元素，看起来像聊天框消失。
+    """
+
+    async def get_response(self, path: str, scope):
+        response = await super().get_response(path, scope)
+        response.headers["Cache-Control"] = "no-cache, must-revalidate"
+        return response
+
+
 # 聊天组件资源（供 Ai-base-stock-sys 页面引入）
 _static_dir = BASE_DIR / "static"
 logger.info("聊天组件静态目录: %s (存在=%s)", _static_dir, _static_dir.exists())
-app.mount("/chat-assets", StaticFiles(directory=_static_dir), name="chat-assets")
+app.mount("/chat-assets", NoCacheStaticFiles(directory=_static_dir), name="chat-assets")
 
 
-# 根路径进主页，与原 quote_server.py 行为一致
+# 根路径进主页，与原 quote_server.py 行为一致。
+# 带时间戳参数：绕开浏览器对 home.html 的强缓存（否则改完页面刷新也看不到）
 @app.get("/")
 def root():
-    return RedirectResponse("/pages/home.html")
+    return RedirectResponse(f"/pages/home.html?t={int(time.time())}")
 
 
-# Ai-base-stock-sys 静态站点兜底
+# Ai-base-stock-sys 静态站点兜底（同样禁用缓存）
 logger.info("站点根目录(project_root): %s (存在=%s)", PROJECT_ROOT, Path(PROJECT_ROOT).exists())
-app.mount("/", StaticFiles(directory=str(PROJECT_ROOT), html=True), name="site")
+app.mount("/", NoCacheStaticFiles(directory=str(PROJECT_ROOT), html=True), name="site")
 
 
 if __name__ == "__main__":
