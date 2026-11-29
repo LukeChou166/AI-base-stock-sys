@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="zh">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>知识分享 · 复盘</title>
+    <link rel="stylesheet" href="../assets/css/notes.css" />
+  </head>
+  <body>
+    <div class="notes-app">
+      <aside class="sidebar">
+        <div class="sidebar-head">文档</div>
+        <div class="tabs" id="tabs">
+          <button class="tab active" data-type="knowledge">知识分享</button>
+          <button class="tab" data-type="review">复盘</button>
+        </div>
+        <div class="tree-actions">
+          <button class="new-btn" id="new-note">＋ 文档</button>
+          <button class="new-btn" id="new-folder">＋ 文件夹</button>
+        </div>
+        <div class="tree" id="tree"></div>
+      </aside>
+
+      <main class="editor-pane">
+        <div class="editor-head">
+          <button id="outline-toggle" class="outline-btn" title="收起目录">«</button>
+          <div class="head-left">
+            <div class="breadcrumb" id="breadcrumb"></div>
+            <input id="note-title" class="title-input" placeholder="无标题" autocomplete="off" />
+          </div>
+          <button class="raw-btn" id="toggle-raw" title="切换原始 Markdown 编辑">源码</button>
+          <button class="save-btn" id="save-note">保存</button>
+        </div>
+        <div class="editor-body">
+          <aside id="outline-panel" class="outline-panel">
+            <div class="outline-title">目录</div>
+            <div id="outline-list" class="outline-list"></div>
+          </aside>
+          <div class="editor-main">
+          <div class="toolbar" id="toolbar">
+          <select id="block-type" title="块类型">
+            <option value="p">正文</option>
+            <option value="h1">一级标题</option>
+            <option value="h2">二级标题</option>
+            <option value="h3">三级标题</option>
+            <option value="blockquote">引用</option>
+            <option value="pre">代码块</option>
+          </select>
+          <span class="tb-sep"></span>
+          <button data-cmd="bold" title="加粗"><b>B</b></button>
+          <button data-cmd="italic" title="斜体"><i>I</i></button>
+          <button data-cmd="underline" title="下划线"><u>U</u></button>
+          <button data-cmd="strikeThrough" title="删除线"><s>S</s></button>
+          <span class="tb-sep"></span>
+          <button data-cmd="insertUnorderedList" title="无序列表">• 列表</button>
+          <button data-cmd="insertOrderedList" title="有序列表">1. 列表</button>
+          <span class="tb-sep"></span>
+          <button data-cmd="createLink" title="插入链接">链接</button>
+          <button data-cmd="insertImage" title="插入图片">图片</button>
+          <span class="tb-sep"></span>
+          <div class="color-menu-wrap">
+            <button id="font-color-btn" class="color-btn" title="字体颜色">字色 ▾</button>
+            <button id="bg-color-btn" class="color-btn" title="背景颜色">底色 ▾</button>
+            <div id="color-popup" class="color-popup" hidden>
+              <div class="popup-title" id="popup-title">字体颜色</div>
+              <div id="font-palette" class="palette"></div>
+              <div id="bg-palette" class="palette" hidden></div>
+              <button id="reset-color" class="reset-btn">恢复默认</button>
+            </div>
+          </div>
+          <button data-cmd="removeFormat" title="清除格式">清除格式</button>
+        </div>
+        <div
+          id="editor"
+          class="editor"
+          contenteditable="true"
+          data-placeholder="在这里开始写作，工具栏可切换标题 / 引用 / 代码块 / 列表…"
+        ></div>
+          <textarea id="raw-editor" class="raw-editor" spellcheck="false" placeholder="在此直接编辑 Markdown 源码…" hidden></textarea>
+          </div>
+        </div>
+      </main>
+    </div>
+
+    <script src="../assets/js/notes.js"></script>
+  </body>
+</html>

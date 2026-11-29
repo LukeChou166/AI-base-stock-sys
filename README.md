@@ -119,6 +119,7 @@ Ai-base-stock-sys/
 - `investment-calendar.html`：投资日历
 - `pboc-gold.html`：央行黄金持仓月度（示例序列）
 - `quant-metrics.html`：A 股年初至今涨跌榜
+- `notes.html`：知识分享 · 复盘（富文本编辑器，保存为 Markdown）
 
 ### 脚本（`assets/js/`）
 
@@ -130,6 +131,7 @@ Ai-base-stock-sys/
 - `quantum.js` / `quantum-segment.js`：量子图谱与环节页
 - `csrc-history.js`、`review.js`、`review-editor.js`、`review-detail.js`
 - `investment-calendar.js`、`pboc-gold.js`、`quant-metrics.js`
+- `notes.js`：知识分享 · 复盘编辑器（富文本 ↔ Markdown 序列化、分类列表、保存）
 
 ### 数据（`data/`）
 
@@ -141,6 +143,7 @@ Ai-base-stock-sys/
 - `calendar_companies.json`、`investment-calendar.json`、`investment-calendar-log.json`：投资日历
 - `realtime-watchlist.json`：实时行情自选监控池（可自行增删标的）
 - `realtime-quotes.json`：实时行情快照（后端 API 不可用时的前端兜底）
+- `notes/`：知识分享 / 复盘的 Markdown 文档（`knowledge/`、`review/`，由 `/api/notes` 读写）
 
 ### 其他
 
@@ -268,6 +271,28 @@ python3 backend/data/realtime_quote.py --loop --interval 60
   - 一键生成 AI 草稿模板，再人工修订
   - 按日期回看历史记录与详情
 - 使用入口：`pages/home.html` -> **复盘入口** -> “进入每日复盘系统（无后端版）”
+
+### 知识分享 · 复盘（富文本编辑器，保存为 Markdown）
+
+- **启动**（复用 ai-stock-web 的 FastAPI，勿用旧的 `backend/data/quote_server.py`，否则保存会 501）：
+
+  ```bash
+  cd ai-stock-web
+  .venv/bin/python -m uvicorn main:app --port 8787   # 或 python main.py（端口取 config.json 的 port）
+  ```
+
+- **入口**：浏览器打开 `http://localhost:8787/pages/notes.html`
+- 能力：
+  - 「知识分享 / 复盘」两个分类，三级目录树（根目录 / 文件夹 / 文档，可展开）
+  - 文档大纲侧栏（按标题自动生成，点击跳转）
+  - 类飞书富文本编辑：标题 / 引用 / 代码块 / 无序&有序列表 / 加粗斜体下划线删除线 / 链接 / 图片 / 字体颜色 / 背景高亮
+  - 粘贴 Markdown 自动转富文本、「源码」模式直接编辑原始 Markdown、重开自动恢复上次文档
+  - 保存为 Markdown 文件（`data/notes/{type}/{id}.md`，id 可含 `/` 表示多级目录）
+- 接口（`ai-stock-web/notes.py`）：
+  - `GET /api/notes?type=knowledge|review` 列出分类下文档与文件夹
+  - `GET /api/notes/{type}/{id}` 读取单篇（返回 title + content）
+  - `POST /api/notes` 保存（body: `{type,title,content,id?}`）
+  - `POST /api/notes/folders` 新建文件夹（body: `{type,path}`）
 
 ### 投资日历系统（本机 cron）
 
