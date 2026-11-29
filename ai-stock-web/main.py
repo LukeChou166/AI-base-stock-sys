@@ -23,6 +23,7 @@ from pydantic import BaseModel
 
 from config import CONFIG
 from llm_client import stream_chat
+from notes import router as notes_router
 from quotes import PROJECT_ROOT, router as quotes_router
 
 # 统一日志：终端直接可见，便于排查
@@ -36,6 +37,7 @@ BASE_DIR = Path(__file__).parent
 
 app = FastAPI(title="AI Stock Web")
 app.include_router(quotes_router)
+app.include_router(notes_router)
 
 
 @app.middleware("http")

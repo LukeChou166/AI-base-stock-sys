@@ -1,0 +1,31 @@
+# === 敏感配置（含 API Key，严禁提交）===
+config.json
+**/config.json
+.env
+.env.*
+*.secret
+
+# === macOS ===
+.DS_Store
+
+# === Python ===
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+.venv/
+venv/
+env/
+.pytest_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+
+# === Jupyter ===
+.ipynb_checkpoints/
+
+# === 数据文件（本地行情/分析产物，不入库）===
+data/*.json
+backend/data/*.csv
+backend/data/*.ipynb
